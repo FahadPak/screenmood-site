@@ -190,13 +190,23 @@
       for (let i = 1; i <= days; i++) html += `<span${i === d.getDate() ? ' class="today"' : ""}>${i}</span>`;
       cal.innerHTML = html + "</div>";
     }
-    // Statistiques qui bougent un peu.
-    const meters = $$(".w-sys .meter i", desk), vals = $$(".w-sys .v", desk);
-    const wobble = () => meters.forEach((m, i) => {
-      const base = [34, 58, 71][i], v = Math.round(base + (Math.random() - .5) * 18);
-      m.style.width = v + "%"; vals[i].textContent = v + " %";
-    });
-    wobble(); setInterval(wobble, 2200);
+    // Statistiques qui bougent : anneaux, courbe du processeur, GPU et réseau.
+    const rings = $$(".w-sys .ring", desk), line = $(".w-sys .spark polyline", desk), area = $(".w-sys .spark .area", desk);
+    const gpu = $(".w-sys .gpu", desk), net = $(".w-sys .net", desk);
+    const hist = Array.from({ length: 24 }, () => 30 + Math.random() * 30);
+    const wobble = () => {
+      rings.forEach((r, i) => {
+        const base = [34, 58, 71][i], v = Math.max(4, Math.min(99, Math.round(base + (Math.random() - .5) * (i === 2 ? 4 : 30))));
+        r.style.setProperty("--p", v); $(".v", r).textContent = v;
+        if (i === 0) { hist.shift(); hist.push(v); }
+      });
+      const pts = hist.map((v, k) => `${(k / (hist.length - 1) * 100).toFixed(1)},${(22 - v / 100 * 20).toFixed(1)}`);
+      if (line) line.setAttribute("points", pts.join(" "));
+      if (area) area.setAttribute("d", `M0,22 L${pts.join(" L")} L100,22 Z`);
+      if (gpu) gpu.textContent = Math.round(38 + Math.random() * 9) + "°C";
+      if (net) net.textContent = (4 + Math.random() * 20).toFixed(1).replace(".", ",") + " Mo/s";
+    };
+    wobble(); setInterval(wobble, 1400);
 
     // Une appli qui s'ouvre puis se ferme : la barre « Dock » s'adapte.
     const bar = $(".bar", desk);
