@@ -45,6 +45,113 @@
     }));
   }
 
+  /* ---------- Motion : titre lettre par lettre, mots des titres, lumière, cartes 3D ---------- */
+  if (!reduce) {
+    const first = $(".hero h1 .line:first-child > span");
+    if (first) {
+      let k = 0;
+      first.innerHTML = first.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w :
+        `<span style="display:inline-block;white-space:nowrap">${[...w].map(c => `<span class="ch" style="--i:${k++}">${c}</span>`).join("")}</span>`).join("");
+    }
+    const wrapWords = el => {
+      let i = 0;
+      const walk = node => [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(w => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.append(w); return; }
+            const o = document.createElement("span"); o.className = "wm";
+            const s2 = document.createElement("span"); s2.textContent = w; s2.style.setProperty("--i", i++);
+            o.append(s2); frag.append(o);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && !n.classList.contains("grad-text")) walk(n);
+        else if (n.nodeType === 1) { // garder le dégradé continu : on anime le bloc entier
+          const o = document.createElement("span"); o.className = "wm";
+          n.replaceWith(o); o.append(n); n.style.setProperty("--i", i++); n.style.display = "inline-block";
+          n.style.transform = "translateY(105%)"; n.style.transition = "transform 1s var(--ease-out)"; n.style.transitionDelay = `calc(.1s + ${i} * .055s)`;
+          n.classList.add("wm-g");
+        }
+      });
+      walk(el);
+    };
+    $$(".sec-head h2, .final h2").forEach(wrapWords);
+    const st = document.createElement("style"); st.textContent = ".in .wm-g{transform:none!important}"; document.head.append(st);
+
+    if (fine) {
+      const spot = $(".spot");
+      addEventListener("pointermove", e => { spot?.style.setProperty("--px", e.clientX + "px"); spot?.style.setProperty("--py", e.clientY + "px"); }, { passive: true });
+      $$(".card").forEach(c => {
+        c.addEventListener("pointermove", e => {
+          const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+          c.style.setProperty("--ry", x * 7 + "deg"); c.style.setProperty("--rx", -y * 7 + "deg");
+        });
+        c.addEventListener("pointerleave", () => { c.style.setProperty("--ry", "0deg"); c.style.setProperty("--rx", "0deg"); });
+      });
+    }
+
+    /* Bandeaux : vitesse et inclinaison qui suivent le défilement */
+    const tracks = $$(".tk-track");
+    if (tracks.length) {
+      let off = 0, lastY = scrollY, vel = 0;
+      const loop = () => {
+        const y = scrollY, dy = y - lastY; lastY = y;
+        vel += (dy - vel) * .12;
+        off += 1.1 + Math.abs(vel) * .5;
+        tracks.forEach((t, i) => {
+          const w = t.scrollWidth / 2, x = -((off * (i ? .8 : 1)) % w);
+          t.style.setProperty("--tx", (i ? -w - x : x) + "px");
+          t.style.setProperty("--sk", Math.max(-12, Math.min(12, vel * -.35)) + "deg");
+        });
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+
+    /* Bureau : se redresse en 3D quand on descend */
+    const stage = $(".stage"), dk = $("#desk");
+    if (stage && dk) {
+      const upd = () => {
+        const r = stage.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .9)));
+        dk.style.setProperty("--sx", (1 - p) * 26 + "deg"); dk.style.setProperty("--ss", .9 + p * .1);
+      };
+      addEventListener("scroll", upd, { passive: true }); upd();
+    }
+  }
+
+  /* ---------- Vidéothèque : filtres, lecture à l'écran seulement ---------- */
+  const vgrid = $("#vgrid");
+  if (vgrid) {
+    const tiles = $$(".vt", vgrid), more = $("#vmore"), FIRST = 12;
+    let cat = "all", expanded = false, firstShow = true;
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      const v = $("video", e.target);
+      if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); }
+      else v.pause();
+    }), { rootMargin: "120px" });
+    const show = () => {
+      let n = 0, k = 0;
+      tiles.forEach(t => {
+        const match = cat === "all" || t.dataset.cat === cat;
+        const vis = match && (cat !== "all" || expanded || n < FIRST);
+        if (match) n++;
+        const was = !t.classList.contains("hidden");
+        t.classList.toggle("hidden", !vis);
+        if (vis) { vio.observe(t); if (!reduce && !firstShow) { t.classList.remove("pop"); void t.offsetWidth; t.style.setProperty("--k", was ? 0 : k++); t.classList.add("pop"); } }
+        else { vio.unobserve(t); $("video", t).pause(); }
+      });
+      if (more) more.parentElement.hidden = cat !== "all" || expanded;
+      firstShow = false;
+    };
+    $$(".vchip").forEach(b => b.addEventListener("click", () => {
+      $$(".vchip").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+      cat = b.dataset.cat; show();
+    }));
+    more?.addEventListener("click", () => { expanded = true; show(); });
+    show();
+  }
+
   /* ---------- Apparition au défilement ---------- */
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
@@ -78,7 +185,7 @@
     const toast = $(".toast", desk);
     const ripple = $(".ripple", desk);
     // Fond vidéo HD qui change avec le thème.
-    const HERO = ["371424", "58193", "192649", "201308", "363550"];
+    const HERO = ["213425", "204926", "137572", "371424", "268528", "188595", "239511", "58193", "249475", "338904", "192649", "201308", "363550"];
     const vids = $$(".wv", desk);
     let vOn = 0, firstWall = true;
     const swapWall = i => {
