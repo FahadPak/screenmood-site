@@ -78,7 +78,7 @@
     const toast = $(".toast", desk);
     const ripple = $(".ripple", desk);
     // Fond vidéo HD qui change avec le thème.
-    const HERO = ["371424", "337459", "58193", "192649", "201308", "363550"];
+    const HERO = ["371424", "58193", "192649", "201308", "363550"];
     const vids = $$(".wv", desk);
     let vOn = 0, firstWall = true;
     const swapWall = i => {
