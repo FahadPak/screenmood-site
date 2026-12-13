@@ -26,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ScreenMood : un bureau Windows transformé par un thème">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=16e06921">
+<link rel="stylesheet" href="/assets/style.css?v=9a1401dc">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FRM Labs","url":"https://screenmood.app","logo":"https://screenmood.app/assets/icon-512.png","brand":{"@type":"Brand","name":"ScreenMood"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScreenMood","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Personnalisation du bureau","operatingSystem":"Windows 10, Windows 11","url":"https://screenmood.app/","downloadUrl":"https://github.com/FahadPak/screenmood-releases/releases/latest/download/FRMLabs.ScreenMood-win-Setup.exe","image":"https://screenmood.app/assets/og.png","inLanguage":"fr","description":"Logiciel de personnalisation de Windows : thèmes complets, fond d'écran animé, île interactive avec musique et paroles, presse-papiers, barre des tâches transparente ou en dock, widgets.","publisher":{"@type":"Organization","name":"FRM Labs"},"offers":[{"@type":"Offer","name":"ScreenMood Free","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"ScreenMood Pro (licence à vie)","price":"7.99","priceCurrency":"EUR"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ScreenMood est-il vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La version gratuite n'a pas de limite de temps : île interactive avec la musique, presse-papiers, étagère de fichiers, rappels, barre des tâches, 3 widgets, 5 fonds animés et 2 thèmes complets. La version Pro ajoute tout le reste pour un paiement unique de 7,99 €."}},{"@type":"Question","name":"Est-ce que ScreenMood fonctionne sur Windows 10 ?","acceptedAnswer":{"@type":"Answer","text":"Oui, ScreenMood fonctionne sur Windows 10 et Windows 11, 64 bits. Sous Windows 10, les barres des tâches flottante et dock deviennent une barre en verre dépoli, car la barre de Windows 10 ne peut pas changer de forme."}},{"@type":"Question","name":"Est-ce que ça ralentit mon PC ?","acceptedAnswer":{"@type":"Answer","text":"ScreenMood est une application Windows native, sans navigateur intégré. Les fonds animés se mettent en pause quand un jeu ou une vidéo passe en plein écran, et sur batterie si tu le souhaites."}},{"@type":"Question","name":"Comment revenir à mon Windows d'origine ?","acceptedAnswer":{"@type":"Answer","text":"Quitter ScreenMood rend la barre des tâches de Windows telle qu'elle était, et le bouton Restaurer Windows remet tes réglages d'origine : fond d'écran, mode sombre, transparence et alignement."}},{"@type":"Question","name":"Faut-il créer un compte ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aucun compte, aucune publicité, aucun traçage. Tes réglages, ton presse-papiers et tes fichiers restent sur ton PC."}},{"@type":"Question","name":"La version Pro est-elle un abonnement ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tu paies 7,99 € une seule fois et la licence Pro est à toi pour toujours, mises à jour comprises."}},{"@type":"Question","name":"Quelles applis de musique sont compatibles ?","acceptedAnswer":{"@type":"Answer","text":"Toutes celles qui s'affichent dans le contrôle multimédia de Windows : Spotify, Deezer, Apple Music, YouTube et YouTube Music dans le navigateur, et bien d'autres."}},{"@type":"Question","name":"ScreenMood fonctionne-t-il sur les PC ARM ?","acceptedAnswer":{"@type":"Answer","text":"Oui, l'installateur contient la version pour les PC ARM (Snapdragon) en plus de la version pour les processeurs Intel et AMD."}}]}</script>
@@ -55,12 +55,26 @@
 
 
 <section class="hero">
-  <div class="hero-pin">
-    <div class="hero-sticky">
-      <div class="stage">
+  <div class="wrap">
+    <a class="badge fade-up" href="#fonctionnalites" style="animation-delay:.05s"><b>NOUVEAU</b> Barre des tâches « Dock » qui suit tes applis</a>
+    <h1><span class="line"><span>Ton PC,</span></span><span class="line"><span class="grad-text">ton ambiance.</span></span></h1>
+    <p class="lead fade-up" style="animation-delay:.35s">ScreenMood transforme Windows <strong>en un seul clic</strong> : fond d'écran animé, île interactive en haut de l'écran, barre des tâches en verre, widgets et couleurs. <strong>9 thèmes complets</strong>, gratuit pour toujours.</p>
+    <div class="hero-cta fade-up" style="animation-delay:.5s">
+      <a class="btn btn-primary" href="/telecharger/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Télécharger gratuitement</a>
+      <a class="btn btn-ghost" href="#themes">Voir les thèmes</a>
+    </div>
+    <ul class="hero-meta fade-up" style="animation-delay:.65s">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Gratuit, sans limite de temps</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Pro à 7,99 €, une seule fois</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Windows 10 et 11</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Sans compte ni pub</li>
+    </ul>
+  </div>
+
+  <div class="stage fade-up" style="animation-delay:.75s">
     <div class="stage-glow" aria-hidden="true"></div>
     <div class="desk" id="desk" data-bar="dock" data-align="center" role="img" aria-label="Démonstration : un bureau Windows qui change de thème, avec l'île en haut, des widgets et la barre des tâches">
-      <div class="wall" aria-hidden="true"><video class="wv on" muted loop playsinline preload="auto" poster="/assets/media/hero-150883.webp" src="/assets/media/hero-150883.mp4"></video><video class="wv" muted loop playsinline preload="none"></video><i></i><i></i><i></i></div>
+      <div class="wall" aria-hidden="true"><video class="wv on" muted loop playsinline preload="auto" poster="/assets/media/hero-213425.webp" src="/assets/media/hero-213425.mp4"></video><video class="wv" muted loop playsinline preload="none"></video><i></i><i></i><i></i></div>
       <div class="island" tabindex="0" role="button" aria-label="Ouvrir l'île">
         <span class="art"></span>
         <span class="meta"><b>Néons sur la ville</b><span>Démo · Lecture</span></span>
@@ -79,6 +93,19 @@
             </div>
           </div>
         </div>
+        <div class="qs" aria-hidden="true">
+          <div class="qs-h">Réglages rapides</div>
+          <div class="qs-t"><span class="tg on"><i></i>Wi-Fi</span><span class="tg on"><i></i>Bluetooth</span><span class="tg"><i></i>Micro</span><span class="tg"><i></i>Nuit</span></div>
+          <div class="qs-s"><span>Volume</span><b><i class="vol"></i></b></div>
+          <div class="qs-s"><span>Luminosité</span><b><i class="lum"></i></b></div>
+        </div>
+        <div class="clip" aria-hidden="true">
+          <div class="qs-h">Presse-papiers</div>
+          <div class="cl"><i></i><span>Adresse de livraison</span><em>à l'instant</em></div>
+          <div class="cl"><i></i><span>screenmood.app/guides</span><em>2 min</em></div>
+          <div class="cl"><i></i><span>Réunion à 14 h 30</span><em>1 h</em></div>
+        </div>
+        <div class="itabs" aria-hidden="true"><i data-p="music"></i><i data-p="qs"></i><i data-p="clip"></i></div>
       </div>
       <div class="widget w-clock"><div class="time">--:--</div><div class="date"></div></div>
       <div class="widget w-cal"></div>
@@ -98,27 +125,6 @@
       <div class="ripple" aria-hidden="true"></div>
       <div class="toast" aria-live="polite"></div>
     </div>
-      </div>
-      <div class="hero-over">
-        <div class="wrap">
-    <a class="badge fade-up" href="#fonctionnalites" style="animation-delay:.05s"><b>NOUVEAU</b> Barre des tâches « Dock » qui suit tes applis</a>
-    <h1><span class="line"><span>Ton PC,</span></span><span class="line"><span class="grad-text">ton ambiance.</span></span></h1>
-    <p class="lead fade-up" style="animation-delay:.35s">ScreenMood transforme Windows <strong>en un seul clic</strong> : fond d'écran animé, île interactive en haut de l'écran, barre des tâches en verre, widgets et couleurs. <strong>9 thèmes complets</strong>, gratuit pour toujours.</p>
-    <div class="hero-cta fade-up" style="animation-delay:.5s">
-      <a class="btn btn-primary" href="/telecharger/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Télécharger gratuitement</a>
-      <a class="btn btn-ghost" href="#themes">Voir les thèmes</a>
-    </div>
-    <ul class="hero-meta fade-up" style="animation-delay:.65s">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Gratuit, sans limite de temps</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Pro à 7,99 €, une seule fois</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Windows 10 et 11</li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5 10 17 19 7"/></svg>Sans compte ni pub</li>
-    </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="wrap stage-under">
     <div class="themes-pick" role="group" aria-label="Choisir un thème pour la démonstration">
 <button class="chip" type="button" data-theme="liquid-glass" aria-pressed="true"><span class="sw" style="background:linear-gradient(135deg,#3B82F6,#A855F7)"></span>Liquid Glass</button>
 <button class="chip" type="button" data-theme="midnight-black" aria-pressed="false"><span class="sw" style="background:linear-gradient(135deg,#312E81,#1E1B4B)"></span>Midnight Black</button>
@@ -584,6 +590,6 @@
   </div>
 </footer>
 <script>window.SM_THEMES=[{"id":"liquid-glass","name":"Liquid Glass","desc":"Clear glass, soft light, calm blue and violet.","pro":false,"c":["#0B1020","#3B82F6","#A855F7","#22D3EE"],"accent":"#7DD3FC","island":"rgba(20,24,38,0.55)","fg":"#FFFFFF","border":"rgba(255,255,255,0.25)","bar":"rgba(255,255,255,0.22)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","calendar"]},{"id":"midnight-black","name":"Midnight Black","desc":"Deep black, quiet indigo glow. Perfect for OLED screens.","pro":false,"c":["#000000","#312E81","#1E1B4B","#4C1D95"],"accent":"#A5B4FC","island":"rgba(0,0,0,0.97)","fg":"#FFFFFF","border":"rgba(255,255,255,0.10)","bar":"rgba(0,0,0,0.80)","light":false,"shape":"floating","dock":false,"align":"center","widgets":["clock","system"]},{"id":"minimal-white","name":"Minimal White","desc":"Light, airy and clean. Nothing more than needed.","pro":true,"c":["#F5F5F7","#E8E8ED","#D9DAE3","#E8E8ED"],"accent":"#111111","island":"rgba(255,255,255,0.96)","fg":"#111111","border":"rgba(0,0,0,0.08)","bar":"rgba(245,245,247,0.60)","light":true,"shape":"floating","dock":false,"align":"center","widgets":["clock","note"]},{"id":"mac-experience","name":"Mac Experience","desc":"Notch at the top, warm sunset colours, centred dock-like taskbar.","pro":true,"c":["#1A0B2E","#F472B6","#FB923C","#6366F1"],"accent":"#F472B6","island":"rgba(0,0,0,1.00)","fg":"#FFFFFF","border":"rgba(0,0,0,0.00)","bar":"rgba(255,255,255,0.33)","light":false,"shape":"notch","dock":false,"align":"center","widgets":["clock","calendar","battery"]},{"id":"tokyo-night","name":"Tokyo Night","desc":"The famous developer palette: night blue and soft neon.","pro":true,"c":["#1A1B26","#7AA2F7","#BB9AF7","#2AC3DE"],"accent":"#7AA2F7","island":"rgba(26,27,38,0.94)","fg":"#C0CAF5","border":"rgba(122,162,247,0.20)","bar":"rgba(26,27,38,0.90)","light":false,"shape":"floating","dock":true,"align":"left","widgets":["clock","system","pomodoro"]},{"id":"cyberpunk","name":"Cyberpunk","desc":"Hot pink, electric cyan, all night long.","pro":true,"c":["#0D0221","#FF2A6D","#05D9E8","#7B2CBF"],"accent":"#05D9E8","island":"rgba(13,2,33,0.95)","fg":"#F8F8F2","border":"rgba(255,42,109,1.00)","bar":"rgba(13,2,33,0.76)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","system"]},{"id":"luxury","name":"Luxury","desc":"Black and gold, slow and elegant.","pro":true,"c":["#0C0A07","#C9A45C","#8C6A2E","#3A2A12"],"accent":"#C9A45C","island":"rgba(12,10,7,0.97)","fg":"#F5E7C8","border":"rgba(201,164,92,0.40)","bar":"rgba(20,16,11,0.92)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","calendar"]},{"id":"gaming","name":"Gaming","desc":"RGB energy. Pauses itself the moment a game goes full screen.","pro":true,"c":["#07070A","#EF4444","#8B5CF6","#06B6D4"],"accent":"#EF4444","island":"rgba(7,7,10,0.95)","fg":"#FFFFFF","border":"rgba(239,68,68,0.40)","bar":"rgba(7,7,10,0.80)","light":false,"shape":"floating","dock":false,"align":"left","widgets":["system","clock"]},{"id":"deep-focus","name":"Deep Focus","desc":"Calm forest greens, a focus timer and nothing to distract you.","pro":true,"c":["#0E1A17","#123029","#0B1512","#123029"],"accent":"#34D399","island":"rgba(14,26,23,0.95)","fg":"#D1FAE5","border":"rgba(52,211,153,0.20)","bar":"rgba(14,26,23,0.90)","light":false,"shape":"floating","dock":false,"align":"center","widgets":["pomodoro","note"]}]</script>
-<script src="/assets/app.js?v=16e06921" defer></script>
+<script src="/assets/app.js?v=9a1401dc" defer></script>
 </body>
 </html>

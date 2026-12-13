@@ -93,6 +93,17 @@
 
   }
 
+  if (!reduce) {
+    const stage = $(".stage"), dk = $("#desk");
+    if (stage && dk) {
+      const upd = () => {
+        const r = stage.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .9)));
+        dk.style.setProperty("--sx", (1 - p) * 26 + "deg"); dk.style.setProperty("--ss", .9 + p * .1);
+      };
+      addEventListener("scroll", upd, { passive: true }); upd();
+    }
+  }
+
   /* ---------- Vidéothèque : filtres, lecture à l'écran seulement ---------- */
   const vgrid = $("#vgrid");
   if (vgrid) {
@@ -129,6 +140,12 @@
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
   }), { rootMargin: "0px 0px -10% 0px", threshold: .08 });
+  // Les éléments d'un même groupe arrivent l'un après l'autre, en basculant légèrement vers l'avant.
+  $$(".reveal").forEach(el => {
+    const sib = [...el.parentElement.children].filter(x => x.classList.contains("reveal"));
+    if (sib.length > 2 && !el.style.getPropertyValue("--d")) el.style.setProperty("--d", (sib.indexOf(el) % 6) * .08 + "s");
+    if (sib.length > 2) el.classList.add("tilt-in");
+  });
   $$(".reveal").forEach(el => io.observe(el));
 
   const oneclick = $(".oneclick");
@@ -158,7 +175,7 @@
     const toast = $(".toast", desk);
     const ripple = $(".ripple", desk);
     // Fond par thème : une vidéo assortie, sinon le dégradé animé du thème (comme dans l'appli).
-    const WALL = { "cyberpunk": "150883", "luxury": "199558", "gaming": "67358", "deep-focus": "382582", "tokyo-night": "204926" };
+    const WALL = { "cyberpunk": "150883", "gaming": "67358", "deep-focus": "382582", "tokyo-night": "204926" };
     const vids = $$(".wv", desk);
     let vOn = 0;
     const swapWall = i => {
@@ -216,30 +233,47 @@
     // L'île s'ouvre au survol ou au toucher, comme dans l'appli.
     const open = v => island.classList.toggle("open", v);
     island.addEventListener("mouseenter", () => open(true));
-    island.addEventListener("mouseleave", () => { if (!island.classList.contains("hero-open")) open(false); });
+    island.addEventListener("mouseleave", () => open(false));
     island.addEventListener("click", () => open(!island.classList.contains("open")));
     island.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(!island.classList.contains("open")); } });
 
     // Une présentation automatique tant que le visiteur ne touche à rien.
 
-    // L'île enchaîne ses fonctions : musique, charge, minuteur, enregistrement.
+    // L'île joue toute seule : elle s'ouvre sur la musique et les paroles, les réglages rapides, le presse-papiers,
+    // et entre deux affiche ses alertes compactes (charge, minuteur, enregistrement).
     if (!reduce) {
       const mb = $(".meta b", island), ms = $(".meta span", island);
       const music = [mb.textContent, ms.textContent];
-      let step = 0, secs = 24 * 60 + 59, tt;
-      const modes = [
-        () => { delete island.dataset.mode; mb.textContent = music[0]; ms.textContent = music[1]; },
-        () => { island.dataset.mode = "charge"; mb.textContent = "En charge · 87 %"; ms.textContent = "Il reste 25 min"; },
-        () => { island.dataset.mode = "timer"; mb.textContent = "Concentration " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0"); ms.textContent = "Minuteur"; },
-        () => { island.dataset.mode = "rec"; mb.textContent = "Enregistrement 00:12"; ms.textContent = "Écran entier"; },
-      ];
-      setTimeout(() => setInterval(() => {
-        if (island.classList.contains("open") || island.matches(":hover")) return;
-        step = (step + 1) % modes.length; modes[step]();
+      const toggles = $$(".tg", island), vol = $(".vol", island), lum = $(".lum", island);
+      let secs = 24 * 60 + 59, tt, k = 0, seqT, visible = false, hovering = false;
+      const compact = (mode, a, b) => {
+        island.dataset.panel = "music"; open(false);
+        if (mode) island.dataset.mode = mode; else delete island.dataset.mode;
+        mb.textContent = a; ms.textContent = b;
         island.classList.remove("alert"); void island.offsetWidth; island.classList.add("alert");
-        clearInterval(tt);
-        if (step === 2) tt = setInterval(() => { secs = secs > 0 ? secs - 1 : 1499; mb.textContent = "Concentration " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0"); island.style.setProperty("--tp", (secs / 1500 * 100) + "%"); }, 1000);
-      }, 2600), 6000);
+      };
+      const panel = name => { delete island.dataset.mode; mb.textContent = music[0]; ms.textContent = music[1]; island.dataset.panel = name; open(true); };
+      const timerText = () => "Concentration " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+      const SEQ = [
+        [() => panel("music"), 5200],
+        [() => compact(null, music[0], music[1]), 2000],
+        [() => compact("charge", "En charge · 87 %", "Il reste 25 min"), 2600],
+        [() => { panel("qs"); setTimeout(() => { toggles[2]?.classList.add("on"); vol?.style.setProperty("--v", "82%"); }, 900);
+                 setTimeout(() => { toggles[3]?.classList.add("on"); lum?.style.setProperty("--v", "40%"); }, 1900); }, 4200],
+        [() => { compact("timer", timerText(), "Minuteur");
+                 clearInterval(tt); tt = setInterval(() => { secs = secs > 0 ? secs - 1 : 1499; if (island.dataset.mode === "timer") mb.textContent = timerText(); island.style.setProperty("--tp", (secs / 1500 * 100) + "%"); }, 1000); }, 2800],
+        [() => { toggles[2]?.classList.remove("on"); toggles[3]?.classList.remove("on"); vol?.style.setProperty("--v", "55%"); lum?.style.setProperty("--v", "70%"); panel("clip"); }, 3800],
+        [() => compact("rec", "Enregistrement 00:12", "Écran entier"), 2600],
+      ];
+      const run = () => {
+        clearTimeout(seqT);
+        if (!visible || hovering) return;
+        const [fn, d] = SEQ[k % SEQ.length]; k++;
+        fn(); seqT = setTimeout(run, d);
+      };
+      island.addEventListener("mouseenter", () => { hovering = true; clearTimeout(seqT); delete island.dataset.mode; island.dataset.panel = "music"; mb.textContent = music[0]; ms.textContent = music[1]; });
+      island.addEventListener("mouseleave", () => { hovering = false; seqT = setTimeout(run, 1500); });
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) seqT = setTimeout(run, k ? 600 : 1400); else clearTimeout(seqT); }).observe(desk);
     }
 
     // Paroles fictives qui défilent dans l'île ouverte.
@@ -302,7 +336,6 @@
     // Inclinaison 3D légère au survol.
     if (fine && !reduce) {
       root.addEventListener("pointermove", e => {
-        if ((window.__heroP ?? 1) < .95) return;
         const r = desk.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         desk.style.setProperty("--tilt-y", x * 5 + "deg");
@@ -312,43 +345,8 @@
     }
 
     // Pas d'animation automatique quand le bureau n'est pas visible (économie de batterie).
-    let unlocked = false;
-    new IntersectionObserver(([e]) => { if (e.isIntersecting && unlocked) startAuto(); else clearInterval(timer); }).observe(desk);
-    const START = Math.max(0, THEMES.findIndex(t => t.id === "cyberpunk"));
-    apply(START); toast.classList.toggle("show", false); ripple.classList.toggle("go", false);
-
-    // Arrivée : le bureau remplit l'écran, l'île joue la musique, puis tout recule dans son cadre.
-    const pin = $(".hero-pin"), over = $(".hero-over"), wide = matchMedia("(min-width: 901px)");
-    let heroOpen = false;
-    const openHero = v => { heroOpen = v; island.classList.toggle("hero-open", v); open(v); };
-    if (!reduce) setTimeout(() => { if ((window.__heroP ?? 0) < .2) openHero(true); }, 900);
-    else unlocked = true;
-    const heroScroll = () => {
-      let p = 1;
-      if (pin && wide.matches && !reduce) {
-        const total = pin.offsetHeight - innerHeight;
-        p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / total));
-        const W = root.offsetWidth, H = desk.offsetHeight;
-        const cover = Math.max(innerWidth / W, innerHeight / H) * 1.01;
-        const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-        root.style.transform = `scale(${cover + (1 - cover) * e})`;
-        desk.style.setProperty("--dr", (26 * e).toFixed(1) + "px");
-        const o = Math.max(0, 1 - p / .3);
-        over.style.opacity = o;
-        over.style.transform = `translateY(${(-p * 160).toFixed(1)}px) scale(${1 - p * .08})`;
-        over.style.pointerEvents = o < .2 ? "none" : "";
-        over.style.visibility = o === 0 ? "hidden" : "";
-      } else {
-        root.style.transform = "";
-        if (over) { over.style.opacity = ""; over.style.transform = ""; over.style.visibility = ""; }
-      }
-      window.__heroP = p;
-      if (p > .35 && heroOpen && !island.matches(":hover")) openHero(false);
-      if (p > .9 && !unlocked) { unlocked = true; startAuto(); }
-    };
-    addEventListener("scroll", heroScroll, { passive: true });
-    addEventListener("resize", heroScroll);
-    heroScroll();
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) startAuto(); else clearInterval(timer); }).observe(desk);
+    apply(0); toast.classList.toggle("show", false); ripple.classList.toggle("go", false);
 
   }
 
