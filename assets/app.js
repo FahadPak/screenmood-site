@@ -81,7 +81,6 @@
 
     if (fine) {
       const spot = $(".spot");
-      addEventListener("pointermove", e => { spot?.style.setProperty("--px", e.clientX + "px"); spot?.style.setProperty("--py", e.clientY + "px"); }, { passive: true });
       $$(".card").forEach(c => {
         c.addEventListener("pointermove", e => {
           const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -94,20 +93,19 @@
   }
 
   if (!reduce) {
-    const stage = $(".stage"), dk = $("#desk");
-    if (stage && dk) {
-      const upd = () => {
-        const r = stage.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .9)));
-        dk.style.setProperty("--sx", (1 - p) * 26 + "deg"); dk.style.setProperty("--ss", .9 + p * .1);
-      };
-      addEventListener("scroll", upd, { passive: true }); upd();
+    const dk = $("#desk");
+    if (dk) {
+      dk.classList.add("tilted");
+      new IntersectionObserver(([e], o) => { if (e.intersectionRatio > .35) { dk.classList.remove("tilted"); o.disconnect(); } }, { threshold: [0, .35] }).observe(dk);
     }
+    const mq = $(".mq-wall");
+    if (mq) new IntersectionObserver(([e]) => mq.classList.toggle("paused", !e.isIntersecting)).observe(mq);
   }
 
   /* ---------- Vidéothèque : filtres, lecture à l'écran seulement ---------- */
   const vgrid = $("#vgrid");
   if (vgrid) {
-    const tiles = $$(".vt", vgrid), more = $("#vmore"), FIRST = 12;
+    const tiles = $$(".vt", vgrid), more = $("#vmore"), FIRST = 8;
     let cat = "all", expanded = false, firstShow = true;
     const vio = new IntersectionObserver(es => es.forEach(e => {
       const v = $("video", e.target);
@@ -220,7 +218,7 @@
       }
     };
     const next = () => apply((current + 1) % THEMES.length);
-    const startAuto = () => { clearInterval(timer); if (auto) timer = setInterval(next, 3400); };
+    const startAuto = () => { clearInterval(timer); if (auto) timer = setInterval(next, 6500); };
     chips.forEach((c, i) => c.addEventListener("click", () => { auto = false; clearInterval(timer); apply(i, true); }));
     $$("[data-apply-theme]").forEach(b => b.addEventListener("click", () => {
       const i = THEMES.findIndex(t => t.id === b.dataset.applyTheme);
@@ -258,11 +256,11 @@
         [() => panel("music"), 5200],
         [() => compact(null, music[0], music[1]), 2000],
         [() => compact("charge", "En charge · 87 %", "Il reste 25 min"), 2600],
-        [() => { panel("qs"); setTimeout(() => { toggles[2]?.classList.add("on"); vol?.style.setProperty("--v", "82%"); }, 900);
-                 setTimeout(() => { toggles[3]?.classList.add("on"); lum?.style.setProperty("--v", "40%"); }, 1900); }, 4200],
+        [() => { panel("qs"); setTimeout(() => { toggles[2]?.classList.add("on"); const t = toggles[2] && $("small", toggles[2]); if (t) t.textContent = "Activé"; vol?.style.setProperty("--v", "82%"); }, 900);
+                 setTimeout(() => { toggles[3]?.classList.add("on"); const t = toggles[3] && $("small", toggles[3]); if (t) t.textContent = "Activé"; lum?.style.setProperty("--v", "40%"); }, 1900); }, 4200],
         [() => { compact("timer", timerText(), "Minuteur");
                  clearInterval(tt); tt = setInterval(() => { secs = secs > 0 ? secs - 1 : 1499; if (island.dataset.mode === "timer") mb.textContent = timerText(); island.style.setProperty("--tp", (secs / 1500 * 100) + "%"); }, 1000); }, 2800],
-        [() => { toggles[2]?.classList.remove("on"); toggles[3]?.classList.remove("on"); vol?.style.setProperty("--v", "55%"); lum?.style.setProperty("--v", "70%"); panel("clip"); }, 3800],
+        [() => { toggles[2]?.classList.remove("on"); toggles[3]?.classList.remove("on"); if (toggles[2]) $("small", toggles[2]).textContent = "Coupé"; if (toggles[3]) $("small", toggles[3]).textContent = "Désactivé"; vol?.style.setProperty("--v", "55%"); lum?.style.setProperty("--v", "70%"); panel("clip"); }, 3800],
         [() => compact("rec", "Enregistrement 00:12", "Écran entier"), 2600],
       ];
       const run = () => {
@@ -355,10 +353,16 @@
   const panes = $$(".pane");
   const tabs = $$(".sticky .tabs span");
   if (steps.length && panes.length) {
+    const isl = $(".sticky-isl"), tabRow = $(".sticky .tabs");
+    let cur = -1;
     const show = i => {
+      if (i === cur || i < 0) return;
       steps.forEach((s, j) => s.classList.toggle("active", j === i));
-      panes.forEach((p, j) => p.classList.toggle("on", j === i));
+      panes.forEach((p, j) => { p.classList.toggle("out", j < i); p.classList.toggle("on", j === i); });
       tabs.forEach((t, j) => t.classList.toggle("on", j === i));
+      tabRow?.style.setProperty("--ti", i);
+      if (cur >= 0 && isl && !reduce) { isl.classList.remove("bump"); void isl.offsetWidth; isl.classList.add("bump"); }
+      cur = i;
     };
     const so = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) show(steps.indexOf(e.target)); }), { rootMargin: "-45% 0px -45% 0px" });
     steps.forEach(s => so.observe(s));
@@ -366,7 +370,9 @@
     // Paroles synchronisées.
     const ly = $$(".pane .ly span");
     let k = 0;
-    if (ly.length) setInterval(() => { ly.forEach((s, j) => s.classList.toggle("cur", j === k % ly.length)); k++; }, 1800);
+    const lyIn = $(".pane .ly-in");
+    const sing = () => { const n = k % ly.length; ly.forEach((s, j) => s.classList.toggle("cur", j === n)); lyIn?.style.setProperty("--ln", n); k++; };
+    if (ly.length) { sing(); if (!reduce) setInterval(sing, 1900); }
     // Minuteur.
     const fg = $(".timer .fg"), tb = $(".timer .ring b");
     if (fg && tb) {
