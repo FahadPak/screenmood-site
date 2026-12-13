@@ -77,6 +77,25 @@
     const island = $(".island", desk);
     const toast = $(".toast", desk);
     const ripple = $(".ripple", desk);
+    // Fond vidéo HD qui change avec le thème.
+    const HERO = ["371424", "337459", "58193", "192649", "201308", "363550"];
+    const vids = $$(".wv", desk);
+    let vOn = 0, firstWall = true;
+    const swapWall = i => {
+      if (reduce || !vids.length) return;
+      if (firstWall) { firstWall = false; vids[0].play().catch(() => {}); return; }
+      const id = HERO[i % HERO.length], cur = vids[vOn], nxt = vids[1 - vOn];
+      if (cur.src.endsWith("hero-" + id + ".mp4")) return;
+      nxt.poster = "/assets/media/hero-" + id + ".webp";
+      nxt.src = "/assets/media/hero-" + id + ".mp4";
+      nxt.play().catch(() => {});
+      nxt.classList.add("on"); cur.classList.remove("on");
+      vOn = 1 - vOn;
+      setTimeout(() => { if (!cur.classList.contains("on")) cur.pause(); }, 1100);
+    };
+    // Les widgets surgissent un par un à l'arrivée.
+    $$(".widget", desk).forEach((w, k) => w.style.setProperty("--k", k));
+    if (!reduce) { desk.classList.add("intro"); setTimeout(() => desk.classList.remove("intro"), 3500); }
     const chips = $$(".chip[data-theme]");
     const set = (k, v) => root.style.setProperty(k, v);
     let current = 0, auto = !reduce, timer;
@@ -91,6 +110,7 @@
       desk.toggleAttribute("data-notch", t.shape === "notch");
       desk.dataset.bar = t.dock ? "dock" : "full";
       desk.dataset.align = t.align;
+      swapWall(i);
       $(".w-cal", desk).classList.toggle("off", !t.widgets.includes("calendar"));
       $(".w-sys", desk).classList.toggle("off", !t.widgets.includes("system"));
       chips.forEach((c, j) => c.setAttribute("aria-pressed", String(j === i)));
@@ -102,7 +122,7 @@
       }
     };
     const next = () => apply((current + 1) % THEMES.length);
-    const startAuto = () => { clearInterval(timer); if (auto) timer = setInterval(next, 4200); };
+    const startAuto = () => { clearInterval(timer); if (auto) timer = setInterval(next, 3400); };
     chips.forEach((c, i) => c.addEventListener("click", () => { auto = false; clearInterval(timer); apply(i, true); }));
     $$("[data-apply-theme]").forEach(b => b.addEventListener("click", () => {
       const i = THEMES.findIndex(t => t.id === b.dataset.applyTheme);
@@ -121,6 +141,26 @@
 
     // Une présentation automatique tant que le visiteur ne touche à rien.
     if (!reduce) setTimeout(() => { if (!island.matches(":hover")) { open(true); setTimeout(() => { if (!island.matches(":hover")) open(false); }, 3200); } }, 2200);
+
+    // L'île enchaîne ses fonctions : musique, charge, minuteur, enregistrement.
+    if (!reduce) {
+      const mb = $(".meta b", island), ms = $(".meta span", island);
+      const music = [mb.textContent, ms.textContent];
+      let step = 0, secs = 24 * 60 + 59, tt;
+      const modes = [
+        () => { delete island.dataset.mode; mb.textContent = music[0]; ms.textContent = music[1]; },
+        () => { island.dataset.mode = "charge"; mb.textContent = "En charge · 87 %"; ms.textContent = "Il reste 25 min"; },
+        () => { island.dataset.mode = "timer"; mb.textContent = "Concentration " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0"); ms.textContent = "Minuteur"; },
+        () => { island.dataset.mode = "rec"; mb.textContent = "Enregistrement 00:12"; ms.textContent = "Écran entier"; },
+      ];
+      setTimeout(() => setInterval(() => {
+        if (island.classList.contains("open") || island.matches(":hover")) return;
+        step = (step + 1) % modes.length; modes[step]();
+        island.classList.remove("alert"); void island.offsetWidth; island.classList.add("alert");
+        clearInterval(tt);
+        if (step === 2) tt = setInterval(() => { secs = secs > 0 ? secs - 1 : 1499; mb.textContent = "Concentration " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0"); island.style.setProperty("--tp", (secs / 1500 * 100) + "%"); }, 1000);
+      }, 2600), 6000);
+    }
 
     // Paroles fictives qui défilent dans l'île ouverte.
     const lyric = $(".lyric", desk);

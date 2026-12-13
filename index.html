@@ -26,7 +26,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ScreenMood : un bureau Windows transformé par un thème">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=f147a2a2">
+<link rel="stylesheet" href="/assets/style.css?v=d150837e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FRM Labs","url":"https://screenmood.app","logo":"https://screenmood.app/assets/icon-512.png","brand":{"@type":"Brand","name":"ScreenMood"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScreenMood","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Personnalisation du bureau","operatingSystem":"Windows 10, Windows 11","url":"https://screenmood.app/","downloadUrl":"https://github.com/FahadPak/screenmood-releases/releases/latest/download/FRMLabs.ScreenMood-win-Setup.exe","image":"https://screenmood.app/assets/og.png","inLanguage":"fr","description":"Logiciel de personnalisation de Windows : thèmes complets, fond d'écran animé, île interactive avec musique et paroles, presse-papiers, barre des tâches transparente ou en dock, widgets.","publisher":{"@type":"Organization","name":"FRM Labs"},"offers":[{"@type":"Offer","name":"ScreenMood Free","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"ScreenMood Pro (licence à vie)","price":"7.99","priceCurrency":"EUR"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ScreenMood est-il vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La version gratuite n'a pas de limite de temps : île interactive avec la musique, presse-papiers, étagère de fichiers, rappels, barre des tâches, 3 widgets, 5 fonds animés et 2 thèmes complets. La version Pro ajoute tout le reste pour un paiement unique de 7,99 €."}},{"@type":"Question","name":"Est-ce que ScreenMood fonctionne sur Windows 10 ?","acceptedAnswer":{"@type":"Answer","text":"Oui, ScreenMood fonctionne sur Windows 10 et Windows 11, 64 bits. Sous Windows 10, les barres des tâches flottante et dock deviennent une barre en verre dépoli, car la barre de Windows 10 ne peut pas changer de forme."}},{"@type":"Question","name":"Est-ce que ça ralentit mon PC ?","acceptedAnswer":{"@type":"Answer","text":"ScreenMood est une application Windows native, sans navigateur intégré. Les fonds animés se mettent en pause quand un jeu ou une vidéo passe en plein écran, et sur batterie si tu le souhaites."}},{"@type":"Question","name":"Comment revenir à mon Windows d'origine ?","acceptedAnswer":{"@type":"Answer","text":"Quitter ScreenMood rend la barre des tâches de Windows telle qu'elle était, et le bouton Restaurer Windows remet tes réglages d'origine : fond d'écran, mode sombre, transparence et alignement."}},{"@type":"Question","name":"Faut-il créer un compte ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aucun compte, aucune publicité, aucun traçage. Tes réglages, ton presse-papiers et tes fichiers restent sur ton PC."}},{"@type":"Question","name":"La version Pro est-elle un abonnement ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tu paies 7,99 € une seule fois et la licence Pro est à toi pour toujours, mises à jour comprises."}},{"@type":"Question","name":"Quelles applis de musique sont compatibles ?","acceptedAnswer":{"@type":"Answer","text":"Toutes celles qui s'affichent dans le contrôle multimédia de Windows : Spotify, Deezer, Apple Music, YouTube et YouTube Music dans le navigateur, et bien d'autres."}},{"@type":"Question","name":"ScreenMood fonctionne-t-il sur les PC ARM ?","acceptedAnswer":{"@type":"Answer","text":"Oui, l'installateur contient la version pour les PC ARM (Snapdragon) en plus de la version pour les processeurs Intel et AMD."}}]}</script>
@@ -72,7 +72,7 @@
   <div class="stage fade-up" style="animation-delay:.75s">
     <div class="stage-glow" aria-hidden="true"></div>
     <div class="desk" id="desk" data-bar="dock" data-align="center" role="img" aria-label="Démonstration : un bureau Windows qui change de thème, avec l'île en haut, des widgets et la barre des tâches">
-      <div class="wall" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="wall" aria-hidden="true"><video class="wv on" muted loop playsinline preload="auto" poster="/assets/media/hero-371424.webp" src="/assets/media/hero-371424.mp4"></video><video class="wv" muted loop playsinline preload="none"></video><i></i><i></i><i></i></div>
       <div class="island" tabindex="0" role="button" aria-label="Ouvrir l'île">
         <span class="art"></span>
         <span class="meta"><b>Néons sur la ville</b><span>Démo · Lecture</span></span>
@@ -99,6 +99,11 @@
         <div class="row"><span>Mémoire</span><span class="v">58 %</span></div><div class="meter"><i style="width:58%"></i></div>
         <div class="row"><span>Batterie</span><span class="v">71 %</span></div><div class="meter"><i style="width:71%"></i></div>
       </div>
+      <div class="widget w-wx" aria-hidden="true"><div class="wx-t"><span class="wx-i"></span>9°</div><div class="wx-d">Ciel dégagé · Strasbourg</div></div>
+      <div class="widget w-ag" aria-hidden="true"><div class="wt-h">Agenda</div><div class="ag"><i></i>09:30 · Point d'équipe</div><div class="ag"><i></i>12:30 · Déjeuner</div><div class="ag"><i></i>18:00 · Sport</div></div>
+      <div class="widget w-todo" aria-hidden="true"><div class="wt-h">À faire</div><div class="td on"><i></i>Envoyer le devis</div><div class="td"><i></i>Appeler Léa</div><div class="td"><i></i>Courses</div></div>
+      <div class="widget w-np" aria-hidden="true"><span class="np-c"></span><div><b>Néons sur la ville</b><span>Démo</span><div class="np-b"><i></i></div></div></div>
+      <div class="widget w-q" aria-hidden="true">« Le plus dur, c'est de commencer. »</div>
       <div class="bar" aria-hidden="true"><i class="ico start"></i><i class="ico i1 on"></i><i class="ico i2"></i><i class="ico i4 on"></i><i class="ico i5"></i><i class="ico i6"></i></div>
       <div class="tray" aria-hidden="true"></div>
       <div class="ripple" aria-hidden="true"></div>
@@ -193,10 +198,10 @@
           </div>
           <div class="pane">
             <div class="clip">
-              <div class="pin">Adresse de livraison épinglée<small>Épinglé</small></div>
-              <div>https://screenmood.app/guides/<small>il y a 2 min</small></div>
+              <div class="pin"><span>Adresse de livraison</span><small>Épinglé</small></div>
+              <div><span>screenmood.app/guides</span><small>il y a 2 min</small></div>
               <div class="img"></div>
-              <div>Réunion déplacée à 14 h 30<small>il y a 12 min</small></div>
+              <div><span>Réunion à 14&nbsp;h&nbsp;30</span><small>il y a 12 min</small></div>
             </div>
           </div>
           <div class="pane">
@@ -278,6 +283,36 @@
         <p>Tes réglages d'origine sont gardés de côté. Un bouton et tout redevient comme avant.</p>
         <div class="vis"><div class="v-restore"><span class="sw"></span><small>Restaurer Windows</small></div></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="en-vrai">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">En vrai, sur un PC</span>
+      <h2>Pas une maquette. <span class="grad-text">Un vrai bureau.</span></h2>
+      <p>L'île en haut, la musique, l'agenda, la météo, les actus, l'horloge, le calendrier, une citation, des notes et une liste de tâches : tout tient sur un fond vidéo qui bouge.</p>
+    </div>
+    <figure class="real-shot reveal">
+      <img src="/assets/media/bureau-reel.webp" srcset="/assets/media/bureau-reel-960.webp 960w, /assets/media/bureau-reel.webp 1600w" sizes="(max-width: 1100px) 100vw, 1100px" width="1600" height="900" loading="lazy" alt="Capture d'un vrai bureau Windows 11 avec ScreenMood : l'île en haut, neuf widgets en verre et un fond vidéo de canyon">
+    </figure>
+    <div class="sec-head reveal" style="margin-top:110px">
+      <span class="eyebrow">Vidéothèque</span>
+      <h2>De vrais fonds vidéo, en haute définition.</h2>
+      <p>Paysages, villes, nature, espace, abstraits : choisis un fond dans l'appli, il se télécharge et s'anime aussitôt. Il se met en pause pendant tes jeux et tes films.</p>
+    </div>
+    <div class="walls">
+      <figure class="wt reveal" style="--d:0.00s"><video src="/assets/media/wall-371424.mp4" poster="/assets/media/wall-371424.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Canyon au crépuscule</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.04s"><video src="/assets/media/wall-337459.mp4" poster="/assets/media/wall-337459.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Ville la nuit</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.08s"><video src="/assets/media/wall-192649.mp4" poster="/assets/media/wall-192649.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Forêt sous la neige</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.12s"><video src="/assets/media/wall-201308.mp4" poster="/assets/media/wall-201308.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Coucher de soleil</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.16s"><video src="/assets/media/wall-363550.mp4" poster="/assets/media/wall-363550.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Gorge émeraude</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.20s"><video src="/assets/media/wall-58193.mp4" poster="/assets/media/wall-58193.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Encre en mouvement</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.24s"><video src="/assets/media/wall-287510.mp4" poster="/assets/media/wall-287510.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Forêt et lumière</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.28s"><video src="/assets/media/wall-169249.mp4" poster="/assets/media/wall-169249.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Cascade</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.32s"><video src="/assets/media/wall-153976.mp4" poster="/assets/media/wall-153976.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Ciel doré</figcaption></figure>
+      <figure class="wt reveal" style="--d:0.36s"><video src="/assets/media/wall-360527.mp4" poster="/assets/media/wall-360527.webp" muted loop playsinline autoplay preload="none" aria-hidden="true"></video><figcaption>Lac de montagne</figcaption></figure>
     </div>
   </div>
 </section>
@@ -482,6 +517,6 @@
   </div>
 </footer>
 <script>window.SM_THEMES=[{"id":"liquid-glass","name":"Liquid Glass","desc":"Clear glass, soft light, calm blue and violet.","pro":false,"c":["#0B1020","#3B82F6","#A855F7","#22D3EE"],"accent":"#7DD3FC","island":"rgba(20,24,38,0.55)","fg":"#FFFFFF","border":"rgba(255,255,255,0.25)","bar":"rgba(255,255,255,0.22)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","calendar"]},{"id":"midnight-black","name":"Midnight Black","desc":"Deep black, quiet indigo glow. Perfect for OLED screens.","pro":false,"c":["#000000","#312E81","#1E1B4B","#4C1D95"],"accent":"#A5B4FC","island":"rgba(0,0,0,0.97)","fg":"#FFFFFF","border":"rgba(255,255,255,0.10)","bar":"rgba(0,0,0,0.80)","light":false,"shape":"floating","dock":false,"align":"center","widgets":["clock","system"]},{"id":"minimal-white","name":"Minimal White","desc":"Light, airy and clean. Nothing more than needed.","pro":true,"c":["#F5F5F7","#E8E8ED","#D9DAE3","#E8E8ED"],"accent":"#111111","island":"rgba(255,255,255,0.96)","fg":"#111111","border":"rgba(0,0,0,0.08)","bar":"rgba(245,245,247,0.60)","light":true,"shape":"floating","dock":false,"align":"center","widgets":["clock","note"]},{"id":"mac-experience","name":"Mac Experience","desc":"Notch at the top, warm sunset colours, centred dock-like taskbar.","pro":true,"c":["#1A0B2E","#F472B6","#FB923C","#6366F1"],"accent":"#F472B6","island":"rgba(0,0,0,1.00)","fg":"#FFFFFF","border":"rgba(0,0,0,0.00)","bar":"rgba(255,255,255,0.33)","light":false,"shape":"notch","dock":false,"align":"center","widgets":["clock","calendar","battery"]},{"id":"tokyo-night","name":"Tokyo Night","desc":"The famous developer palette: night blue and soft neon.","pro":true,"c":["#1A1B26","#7AA2F7","#BB9AF7","#2AC3DE"],"accent":"#7AA2F7","island":"rgba(26,27,38,0.94)","fg":"#C0CAF5","border":"rgba(122,162,247,0.20)","bar":"rgba(26,27,38,0.90)","light":false,"shape":"floating","dock":true,"align":"left","widgets":["clock","system","pomodoro"]},{"id":"cyberpunk","name":"Cyberpunk","desc":"Hot pink, electric cyan, all night long.","pro":true,"c":["#0D0221","#FF2A6D","#05D9E8","#7B2CBF"],"accent":"#05D9E8","island":"rgba(13,2,33,0.95)","fg":"#F8F8F2","border":"rgba(255,42,109,1.00)","bar":"rgba(13,2,33,0.76)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","system"]},{"id":"luxury","name":"Luxury","desc":"Black and gold, slow and elegant.","pro":true,"c":["#0C0A07","#C9A45C","#8C6A2E","#3A2A12"],"accent":"#C9A45C","island":"rgba(12,10,7,0.97)","fg":"#F5E7C8","border":"rgba(201,164,92,0.40)","bar":"rgba(20,16,11,0.92)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","calendar"]},{"id":"gaming","name":"Gaming","desc":"RGB energy. Pauses itself the moment a game goes full screen.","pro":true,"c":["#07070A","#EF4444","#8B5CF6","#06B6D4"],"accent":"#EF4444","island":"rgba(7,7,10,0.95)","fg":"#FFFFFF","border":"rgba(239,68,68,0.40)","bar":"rgba(7,7,10,0.80)","light":false,"shape":"floating","dock":false,"align":"left","widgets":["system","clock"]},{"id":"deep-focus","name":"Deep Focus","desc":"Calm forest greens, a focus timer and nothing to distract you.","pro":true,"c":["#0E1A17","#123029","#0B1512","#123029"],"accent":"#34D399","island":"rgba(14,26,23,0.95)","fg":"#D1FAE5","border":"rgba(52,211,153,0.20)","bar":"rgba(14,26,23,0.90)","light":false,"shape":"floating","dock":false,"align":"center","widgets":["pomodoro","note"]}]</script>
-<script src="/assets/app.js?v=f147a2a2" defer></script>
+<script src="/assets/app.js?v=d150837e" defer></script>
 </body>
 </html>
