@@ -91,33 +91,6 @@
       });
     }
 
-    /* Bandeaux : vitesse et inclinaison qui suivent le défilement */
-    const tracks = $$(".tk-track");
-    if (tracks.length) {
-      let off = 0, lastY = scrollY, vel = 0;
-      const loop = () => {
-        const y = scrollY, dy = y - lastY; lastY = y;
-        vel += (dy - vel) * .12;
-        off += 1.1 + Math.abs(vel) * .5;
-        tracks.forEach((t, i) => {
-          const w = t.scrollWidth / 2, x = -((off * (i ? .8 : 1)) % w);
-          t.style.setProperty("--tx", (i ? -w - x : x) + "px");
-          t.style.setProperty("--sk", Math.max(-12, Math.min(12, vel * -.35)) + "deg");
-        });
-        requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
-    }
-
-    /* Bureau : se redresse en 3D quand on descend */
-    const stage = $(".stage"), dk = $("#desk");
-    if (stage && dk) {
-      const upd = () => {
-        const r = stage.getBoundingClientRect(), p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * .9)));
-        dk.style.setProperty("--sx", (1 - p) * 26 + "deg"); dk.style.setProperty("--ss", .9 + p * .1);
-      };
-      addEventListener("scroll", upd, { passive: true }); upd();
-    }
   }
 
   /* ---------- Vidéothèque : filtres, lecture à l'écran seulement ---------- */
@@ -184,19 +157,20 @@
     const island = $(".island", desk);
     const toast = $(".toast", desk);
     const ripple = $(".ripple", desk);
-    // Fond vidéo HD qui change avec le thème.
-    const HERO = ["213425", "204926", "137572", "371424", "268528", "188595", "239511", "58193", "249475", "338904", "192649", "201308", "363550"];
+    // Fond par thème : une vidéo assortie, sinon le dégradé animé du thème (comme dans l'appli).
+    const WALL = { "cyberpunk": "150883", "luxury": "199558", "gaming": "67358", "deep-focus": "382582", "tokyo-night": "204926" };
     const vids = $$(".wv", desk);
-    let vOn = 0, firstWall = true;
+    let vOn = 0;
     const swapWall = i => {
-      if (reduce || !vids.length) return;
-      if (firstWall) { firstWall = false; vids[0].play().catch(() => {}); return; }
-      const id = HERO[i % HERO.length], cur = vids[vOn], nxt = vids[1 - vOn];
-      if (cur.src.endsWith("hero-" + id + ".mp4")) return;
+      if (!vids.length) return;
+      const id = WALL[THEMES[i].id], cur = vids[vOn];
+      if (!id) { vids.forEach(v => { v.classList.toggle("on", false); setTimeout(() => { if (!v.classList.contains("on")) v.pause(); }, 1100); }); return; }
+      if (cur.src.endsWith("hero-" + id + ".mp4")) { cur.classList.add("on"); if (!reduce) cur.play().catch(() => {}); return; }
+      const nxt = vids[1 - vOn];
       nxt.poster = "/assets/media/hero-" + id + ".webp";
       nxt.src = "/assets/media/hero-" + id + ".mp4";
-      nxt.play().catch(() => {});
-      nxt.classList.add("on"); cur.classList.remove("on");
+      if (!reduce) nxt.play().catch(() => {});
+      nxt.classList.add("on"); cur.classList.toggle("on", false);
       vOn = 1 - vOn;
       setTimeout(() => { if (!cur.classList.contains("on")) cur.pause(); }, 1100);
     };
@@ -242,12 +216,11 @@
     // L'île s'ouvre au survol ou au toucher, comme dans l'appli.
     const open = v => island.classList.toggle("open", v);
     island.addEventListener("mouseenter", () => open(true));
-    island.addEventListener("mouseleave", () => open(false));
+    island.addEventListener("mouseleave", () => { if (!island.classList.contains("hero-open")) open(false); });
     island.addEventListener("click", () => open(!island.classList.contains("open")));
     island.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(!island.classList.contains("open")); } });
 
     // Une présentation automatique tant que le visiteur ne touche à rien.
-    if (!reduce) setTimeout(() => { if (!island.matches(":hover")) { open(true); setTimeout(() => { if (!island.matches(":hover")) open(false); }, 3200); } }, 2200);
 
     // L'île enchaîne ses fonctions : musique, charge, minuteur, enregistrement.
     if (!reduce) {
@@ -273,7 +246,8 @@
     const lyric = $(".lyric", desk);
     const lines = ["Les néons s'allument sur la ville", "On roule sans savoir où l'on va", "La nuit nous appartient encore", "Et l'écran change de couleur"];
     let li = 0;
-    if (lyric) setInterval(() => { lyric.textContent = lines[li++ % lines.length]; }, 2600);
+    const lyric2 = $(".lyric2", desk);
+    if (lyric) setInterval(() => { li++; lyric.innerHTML = `<span>${lines[li % lines.length]}</span>`; if (lyric2) lyric2.textContent = lines[(li + 1) % lines.length]; }, 2600);
 
     // Horloge, date et calendrier réels.
     const clock = $(".time", desk), date = $(".date", desk), tray = $(".tray", desk);
@@ -328,6 +302,7 @@
     // Inclinaison 3D légère au survol.
     if (fine && !reduce) {
       root.addEventListener("pointermove", e => {
+        if ((window.__heroP ?? 1) < .95) return;
         const r = desk.getBoundingClientRect();
         const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
         desk.style.setProperty("--tilt-y", x * 5 + "deg");
@@ -337,8 +312,44 @@
     }
 
     // Pas d'animation automatique quand le bureau n'est pas visible (économie de batterie).
-    new IntersectionObserver(([e]) => { if (e.isIntersecting) startAuto(); else clearInterval(timer); }).observe(desk);
-    apply(0);
+    let unlocked = false;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && unlocked) startAuto(); else clearInterval(timer); }).observe(desk);
+    const START = Math.max(0, THEMES.findIndex(t => t.id === "cyberpunk"));
+    apply(START); toast.classList.toggle("show", false); ripple.classList.toggle("go", false);
+
+    // Arrivée : le bureau remplit l'écran, l'île joue la musique, puis tout recule dans son cadre.
+    const pin = $(".hero-pin"), over = $(".hero-over"), wide = matchMedia("(min-width: 901px)");
+    let heroOpen = false;
+    const openHero = v => { heroOpen = v; island.classList.toggle("hero-open", v); open(v); };
+    if (!reduce) setTimeout(() => { if ((window.__heroP ?? 0) < .2) openHero(true); }, 900);
+    else unlocked = true;
+    const heroScroll = () => {
+      let p = 1;
+      if (pin && wide.matches && !reduce) {
+        const total = pin.offsetHeight - innerHeight;
+        p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / total));
+        const W = root.offsetWidth, H = desk.offsetHeight;
+        const cover = Math.max(innerWidth / W, innerHeight / H) * 1.01;
+        const e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+        root.style.transform = `scale(${cover + (1 - cover) * e})`;
+        desk.style.setProperty("--dr", (26 * e).toFixed(1) + "px");
+        const o = Math.max(0, 1 - p / .3);
+        over.style.opacity = o;
+        over.style.transform = `translateY(${(-p * 160).toFixed(1)}px) scale(${1 - p * .08})`;
+        over.style.pointerEvents = o < .2 ? "none" : "";
+        over.style.visibility = o === 0 ? "hidden" : "";
+      } else {
+        root.style.transform = "";
+        if (over) { over.style.opacity = ""; over.style.transform = ""; over.style.visibility = ""; }
+      }
+      window.__heroP = p;
+      if (p > .35 && heroOpen && !island.matches(":hover")) openHero(false);
+      if (p > .9 && !unlocked) { unlocked = true; startAuto(); }
+    };
+    addEventListener("scroll", heroScroll, { passive: true });
+    addEventListener("resize", heroScroll);
+    heroScroll();
+
   }
 
   /* ---------- Vitrine collante : l'île change avec le texte ---------- */
