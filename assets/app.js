@@ -398,7 +398,52 @@
     let k = 0;
     const lyIn = $(".pane .ly-in");
     const sing = () => { const n = k % ly.length; ly.forEach((s, j) => s.classList.toggle("cur", j === n)); lyIn?.style.setProperty("--ln", n); k++; };
-    if (ly.length) { sing(); if (!reduce) setInterval(sing, 1900); }
+    let demo = null;
+    const startDemo = () => { if (!reduce && !demo) demo = setInterval(sing, 1900); };
+    if (ly.length) { sing(); startDemo(); }
+    // Le vrai morceau : on l'écoute en cliquant, les paroles suivent la musique.
+    const song = $(".sticky .song"), lp = $(".sticky .lplay"), stk = $(".sticky"), cv = $(".pane .cv"), pb = $(".pane .pbar");
+    if (song && lp) {
+      const T = ly.map(s => parseFloat(s.dataset.t));
+      let ctx, an, buf, raf, last = -2;
+      const show = n => { ly.forEach((s, j) => s.classList.toggle("cur", j === n)); lyIn?.style.setProperty("--ln", Math.max(n, 0)); };
+      const tick = () => {
+        const t = song.currentTime, d = song.duration || 51.43;
+        pb?.style.setProperty("--pp", (t / d * 100).toFixed(1) + "%");
+        let n = -1; T.forEach((x, j) => { if (t >= x - .05) n = j; });
+        if (n !== last) { last = n; const nx = T[n + 1] ?? d; stk.style.setProperty("--sd", Math.max(nx - (T[n] ?? 0), 1).toFixed(2) + "s"); show(n); }
+        if (an) {
+          an.getByteFrequencyData(buf);
+          let e = 0; for (let i = 1; i < 6; i++) e += buf[i];
+          const v = Math.max(0, e / (5 * 255) - .45) / .55;
+          cv?.style.setProperty("--beat", (1 + v * .07).toFixed(3)); cv?.style.setProperty("--glow", v.toFixed(2));
+        }
+        raf = requestAnimationFrame(tick);
+      };
+      const setOn = on => {
+        lp.setAttribute("aria-pressed", String(on)); $("span", lp).textContent = on ? "Pause" : "Écouter";
+        lp.setAttribute("aria-label", on ? "Mettre en pause" : "Écouter le morceau");
+        stk.classList.toggle("playing", on);
+        if (on) { clearInterval(demo); demo = null; last = -2; cancelAnimationFrame(raf); tick(); }
+        else { cancelAnimationFrame(raf); cv?.style.setProperty("--beat", 1); cv?.style.setProperty("--glow", 0); startDemo(); }
+      };
+      lp.addEventListener("click", async () => {
+        if (!song.paused) { song.pause(); return; }
+        try {
+          if (!ctx) {
+            ctx = new (window.AudioContext || window.webkitAudioContext)();
+            an = ctx.createAnalyser(); an.fftSize = 256; buf = new Uint8Array(an.frequencyBinCount);
+            ctx.createMediaElementSource(song).connect(an); an.connect(ctx.destination);
+          }
+          if (ctx.state === "suspended") await ctx.resume();
+        } catch { an = null; }
+        song.volume = .8; song.play();
+      });
+      song.addEventListener("play", () => setOn(true));
+      song.addEventListener("pause", () => setOn(false));
+      // On coupe le son quand on quitte la section.
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting && !song.paused) song.pause(); }).observe($("#fonctionnalites") || stk);
+    }
     // Minuteur.
     const fg = $(".timer .fg"), tb = $(".timer .ring b");
     if (fg && tb) {
