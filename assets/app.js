@@ -411,7 +411,7 @@
       let ctx, an, buf, raf, last = -2;
       const show = n => { ly.forEach((s, j) => s.classList.toggle("cur", j === n)); lyIn?.style.setProperty("--ln", Math.max(n, 0)); };
       const tick = () => {
-        const t = song.currentTime, d = song.duration || 51.43;
+        const t = song.currentTime, d = song.duration || 57;
         pb?.style.setProperty("--pp", (t / d * 100).toFixed(1) + "%");
         let n = -1; T.forEach((x, j) => { if (t >= x - .05) n = j; });
         if (n !== last) { last = n; const nx = T[n + 1] ?? d; stk.style.setProperty("--sd", Math.max(nx - (T[n] ?? 0), 1).toFixed(2) + "s"); show(n); }
