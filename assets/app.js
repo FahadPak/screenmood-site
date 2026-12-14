@@ -109,7 +109,10 @@
   const ba = $("#ba");
   if (ba) {
     const range = ba.querySelector(".ba-range");
-    const set = v => ba.style.setProperty("--bap", v + "%");
+    const set = v => { ba.style.setProperty("--bap", v + "%"); ba.classList.toggle("hide-l", v < 18); ba.classList.toggle("hide-r", v > 82); };
+    const vid = ba.querySelector(".cy-bg");
+    if (vid && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      new IntersectionObserver(es => { es[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause(); }, { threshold: .2 }).observe(ba);
     range.addEventListener("input", () => { ba.classList.remove("sweep"); set(range.value); });
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const io = new IntersectionObserver(es => {
