@@ -102,6 +102,9 @@
     if (mq) new IntersectionObserver(([e]) => mq.classList.toggle("paused", !e.isIntersecting)).observe(mq);
   }
 
+  /* ---------- Thèmes : voir les 9 ---------- */
+  $("#tmore")?.addEventListener("click", () => $(".gallery")?.classList.add("all"));
+
   /* ---------- Pas une maquette : on travaille sur le vrai bureau ---------- */
   const rs = $("#rs");
   if (rs) {
