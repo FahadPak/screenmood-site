@@ -105,6 +105,25 @@
   /* ---------- Thèmes : voir les 9 ---------- */
   $("#tmore")?.addEventListener("click", () => $(".gallery")?.classList.add("all"));
 
+  /* ---------- Avant / après ---------- */
+  const ba = $("#ba");
+  if (ba) {
+    const range = ba.querySelector(".ba-range");
+    const set = v => ba.style.setProperty("--bap", v + "%");
+    range.addEventListener("input", () => { ba.classList.remove("sweep"); set(range.value); });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        ba.classList.add("sweep");
+        const steps = [[200, 88], [1500, 14], [2800, 50]];
+        steps.forEach(([t, v]) => setTimeout(() => { if (ba.classList.contains("sweep")) { set(v); range.value = v; } }, t));
+        setTimeout(() => ba.classList.remove("sweep"), 4000);
+      }, { threshold: .5 });
+      io.observe(ba);
+    }
+  }
+
   /* ---------- Pas une maquette : on travaille sur le vrai bureau ---------- */
   const rs = $("#rs");
   if (rs) {
