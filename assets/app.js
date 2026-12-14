@@ -102,6 +102,32 @@
     if (mq) new IntersectionObserver(([e]) => mq.classList.toggle("paused", !e.isIntersecting)).observe(mq);
   }
 
+  /* ---------- Pas une maquette : on travaille sur le vrai bureau ---------- */
+  const rs = $("#rs");
+  if (rs) {
+    if (reduce) rs.classList.add("live", "tags", "win");
+    else {
+      const ly = $(".rs-ly", rs);
+      const words = ["On garde la lumière encore un peu", "Le soir tombe sur la ville", "Et tout devient plus doux"];
+      let w = 0, timers = [], lyT;
+      const at = (ms, f) => timers.push(setTimeout(f, ms));
+      const loop = () => {
+        timers = [];
+        rs.classList.remove("win", "isl");
+        at(500, () => rs.classList.add("tags"));
+        at(2200, () => rs.classList.add("win"));
+        at(4200, () => { rs.classList.add("isl"); lyT = setInterval(() => { w = (w + 1) % words.length; ly.textContent = words[w]; ly.classList.remove("swap"); void ly.offsetWidth; ly.classList.add("swap"); }, 2200); });
+        at(10200, () => { rs.classList.remove("isl"); clearInterval(lyT); });
+        at(12200, () => rs.classList.remove("win"));
+        at(13600, loop);
+      };
+      new IntersectionObserver(([e]) => {
+        if (e.isIntersecting && !timers.length) { rs.classList.add("live"); loop(); }
+        else if (!e.isIntersecting && timers.length) { timers.forEach(clearTimeout); timers = []; clearInterval(lyT); rs.classList.remove("win", "isl", "tags"); }
+      }, { threshold: .35 }).observe(rs);
+    }
+  }
+
   /* ---------- Vidéothèque : filtres, lecture à l'écran seulement ---------- */
   const vgrid = $("#vgrid");
   if (vgrid) {
