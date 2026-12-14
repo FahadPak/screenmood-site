@@ -132,23 +132,38 @@
   if (rs) {
     if (reduce) rs.classList.add("live", "tags", "win");
     else {
-      const ly = $(".rs-ly", rs);
+      const ly = $(".rs-ly", rs), isl = $(".rs-isl", rs), itag = $(".rs-itag", rs);
+      const tm = $(".rs-tm", rs), rc = $(".rs-rc", rs), ring = $(".rs-ring .p", rs);
       const words = ["On garde la lumière encore un peu", "Le soir tombe sur la ville", "Et tout devient plus doux"];
-      let w = 0, timers = [], lyT;
+      const tags = { music: "L'île : ta musique et ses paroles", clip: "L'île : ce que tu copies reste là", timer: "L'île : un minuteur pour te concentrer", rec: "L'île : enregistre ton écran" };
+      let w = 0, timers = [], lyT, tick;
       const at = (ms, f) => timers.push(setTimeout(f, ms));
+      const mode = m => {
+        isl.dataset.m = m; clearInterval(tick);
+        itag.textContent = tags[m]; itag.classList.remove("swap"); void itag.offsetWidth; itag.classList.add("swap");
+        if (m === "timer") { let left = 1092; const f = () => { tm.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0"); ring.style.strokeDashoffset = 94.2 * (1 - left / 1500); left--; }; f(); tick = setInterval(f, 1000); }
+        if (m === "rec") { let n = 0; const f = () => { rc.textContent = "00:" + String(n++).padStart(2, "0"); }; f(); tick = setInterval(f, 1000); }
+      };
       const loop = () => {
         timers = [];
-        rs.classList.remove("win", "isl");
+        rs.classList.remove("win", "isl", "sel");
+        mode("music");
         at(500, () => rs.classList.add("tags"));
         at(2200, () => rs.classList.add("win"));
         at(4200, () => { rs.classList.add("isl"); lyT = setInterval(() => { w = (w + 1) % words.length; ly.textContent = words[w]; ly.classList.remove("swap"); void ly.offsetWidth; ly.classList.add("swap"); }, 2200); });
-        at(10200, () => { rs.classList.remove("isl"); clearInterval(lyT); });
-        at(12200, () => rs.classList.remove("win"));
-        at(13600, loop);
+        at(7600, () => rs.classList.add("sel"));
+        at(8200, () => { clearInterval(lyT); mode("clip"); });
+        at(10200, () => rs.classList.remove("sel"));
+        at(11400, () => mode("timer"));
+        at(14600, () => mode("rec"));
+        at(17800, () => { mode("music"); });
+        at(19400, () => { rs.classList.remove("isl"); clearInterval(tick); });
+        at(21200, () => rs.classList.remove("win"));
+        at(22600, loop);
       };
       new IntersectionObserver(([e]) => {
         if (e.isIntersecting && !timers.length) { rs.classList.add("live"); loop(); }
-        else if (!e.isIntersecting && timers.length) { timers.forEach(clearTimeout); timers = []; clearInterval(lyT); rs.classList.remove("win", "isl", "tags"); }
+        else if (!e.isIntersecting && timers.length) { timers.forEach(clearTimeout); timers = []; clearInterval(lyT); clearInterval(tick); rs.classList.remove("win", "isl", "tags", "sel"); }
       }, { threshold: .35 }).observe(rs);
     }
   }
