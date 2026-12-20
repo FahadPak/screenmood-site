@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Make the Windows 11 Taskbar Transparent (or a Dock)</title>
+<meta name="description" content="Make the Windows 11 taskbar fully transparent, frosted glass, floating or a Mac-style dock. The built-in setting, its limits, and the easy fix that also works on Windows 10.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://screenmood.app/en/guides/transparent-taskbar-windows-11/">
+<link rel="alternate" hreflang="en" href="https://screenmood.app/en/guides/transparent-taskbar-windows-11/">
+<link rel="alternate" hreflang="fr" href="https://screenmood.app/guides/barre-des-taches-transparente-windows-11/">
+<link rel="alternate" hreflang="x-default" href="https://screenmood.app/en/guides/transparent-taskbar-windows-11/">
+<meta name="theme-color" content="#07080d">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ScreenMood">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="How to Make the Windows 11 Taskbar Transparent (or a Dock)">
+<meta property="og:description" content="Make the Windows 11 taskbar fully transparent, frosted glass, floating or a Mac-style dock. The built-in setting, its limits, and the easy fix that also works on Windows 10.">
+<meta property="og:url" content="https://screenmood.app/en/guides/transparent-taskbar-windows-11/">
+<meta property="og:image" content="https://screenmood.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ScreenMood: a Windows desktop transformed by a theme">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Make the Windows 11 Taskbar Transparent (or a Dock)">
+<meta name="twitter:description" content="Make the Windows 11 taskbar fully transparent, frosted glass, floating or a Mac-style dock. The built-in setting, its limits, and the easy fix that also works on Windows 10.">
+<meta name="twitter:image" content="https://screenmood.app/assets/og.png">
+<meta name="author" content="FRM Labs">
+<link rel="stylesheet" href="/assets/style.css?v=8e0a5704">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FRM Labs","url":"https://screenmood.app","logo":"https://screenmood.app/assets/icon-512.png","brand":{"@type":"Brand","name":"ScreenMood"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://screenmood.app/en/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://screenmood.app/en/guides/"},{"@type":"ListItem","position":3,"name":"Transparent taskbar","item":"https://screenmood.app/en/guides/transparent-taskbar-windows-11/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Make the Windows 11 taskbar transparent","inLanguage":"en","datePublished":"2026-12-17","dateModified":"2026-12-17","author":{"@type":"Organization","name":"FRM Labs"},"publisher":{"@type":"Organization","name":"FRM Labs"},"image":"https://screenmood.app/assets/og.png","mainEntityOfPage":"https://screenmood.app/en/guides/transparent-taskbar-windows-11/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Windows 11 make the taskbar fully transparent on its own?","acceptedAnswer":{"@type":"Answer","text":"No. The Transparency effects setting only makes it slightly translucent. A fully clear, glass or dock taskbar needs an app such as ScreenMood."}},{"@type":"Question","name":"I already use TranslucentTB. Is it compatible?","acceptedAnswer":{"@type":"Answer","text":"Two apps changing the taskbar at the same time conflict. ScreenMood detects TranslucentTB and similar tools, warns you and offers to take over in one click."}},{"@type":"Question","name":"Does a transparent taskbar use a lot of resources?","acceptedAnswer":{"@type":"Answer","text":"No. The effect is drawn by Windows itself; ScreenMood only tells it which look to use."}},{"@type":"Question","name":"Can I get a Mac-style dock on Windows 11?","acceptedAnswer":{"@type":"Answer","text":"Yes. ScreenMood's Dock style wraps only your apps in a rounded floating bar, free."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page-glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="spot" aria-hidden="true"></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="/en/" aria-label="ScreenMood, home"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#60a5fa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="2" y="4" width="28" height="22" rx="7" fill="url(#lg)"/><rect x="4.2" y="6.2" width="23.6" height="17.6" rx="5" fill="#0b0d16"/><rect x="11" y="8.4" width="10" height="3.4" rx="1.7" fill="#fff"/><path d="M9 20.5c2.2-2.6 4.4-3.9 7-3.9s4.8 1.3 7 3.9" fill="none" stroke="url(#lg)" stroke-width="2" stroke-linecap="round"/><rect x="12" y="27.5" width="8" height="2" rx="1" fill="url(#lg)"/></svg><span>ScreenMood</span></a>
+    <nav class="nav-links" id="menu" aria-label="Main menu">
+      <a href="/en/#features">Features</a>
+      <a href="/en/#wallpapers">Live wallpapers</a>
+      <a href="/en/#themes">Themes</a>
+      <a href="/en/#pricing">Pricing</a>
+      <a href="/en/guides/" aria-current="page">Guides</a>
+      <a href="/en/#faq">FAQ</a>
+      <a class="lang-sw" href="/guides/barre-des-taches-transparente-windows-11/" hreflang="fr" lang="fr">Français</a>
+    </nav>
+    <a class="btn btn-primary cta-nav" href="/en/download/">Download</a>
+    <button class="burger" type="button" aria-label="Open the menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero narrow">
+  <div class="wrap">
+    <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/en/">Home</a></li><li><a href="/en/guides/">Guides</a></li><li>Transparent taskbar</li></ol></nav>
+    <h1>A <span class="grad-text">transparent taskbar</span> on Windows 11</h1>
+    <p class="lead">Windows only gives you a faint translucency. Here's how to get a really clear, glass, floating or dock taskbar.</p>
+    <p class="info">Updated 17 December 2026 · 4 min read</p>
+  </div>
+</section>
+<article class="prose">
+<h2>The Windows setting and its limits</h2>
+  <p>Open <b>Settings &gt; Personalization &gt; Colors</b> and turn on <b>Transparency effects</b>. The taskbar becomes slightly translucent: you can guess the wallpaper colours, nothing more. That's all Windows offers.</p>
+  <p>You can't set the intensity, make it fully transparent, round it or make it float above the screen edge. Since Windows 11 the taskbar is drawn in a new way, and old tricks like registry tweaks no longer work.</p>
+  <h2>The fix: ScreenMood</h2>
+  <p><a href="/en/">ScreenMood</a> redraws the background of the Windows taskbar. Your icons, Start menu, system tray and clock stay the real Windows ones: only the look changes.</p>
+  <table>
+    <thead><tr><th>Style</th><th>What it looks like</th></tr></thead>
+    <tbody>
+      <tr><td>Dock</td><td>A rounded floating bar that only wraps Start and your apps. It grows when you open an app and shrinks when you close it.</td></tr>
+      <tr><td>Floating</td><td>A rounded bar, detached from the edges, full width.</td></tr>
+      <tr><td>Frosted glass</td><td>Tinted frosted glass in your theme colour.</td></tr>
+      <tr><td>Blur</td><td>A simple, subtler blur.</td></tr>
+      <tr><td>Clear</td><td>Fully transparent: only your icons on your wallpaper.</td></tr>
+    </tbody>
+  </table>
+  <h2>Step by step</h2>
+  <ol>
+    <li><a href="/en/download/">Download ScreenMood</a> and install it. It's free.</li>
+    <li>Open the <b>Taskbar</b> page in the app.</li>
+    <li>Pick a style: Dock, Floating, Frosted glass, Blur or Clear.</li>
+    <li>Optionally put the icons in the centre or on the left.</li>
+  </ol>
+  <p>To get the original taskbar back, pick the Windows style or simply quit ScreenMood.</p>
+  <h2>And on Windows 10?</h2>
+  <p>ScreenMood works on Windows 10 too: Clear, Frosted glass and Blur are available. Since the Windows 10 taskbar can't change shape, Dock and Floating become frosted glass.</p>
+<p><a class="btn btn-primary" href="/en/download/">Download ScreenMood for free</a></p>
+  <h2>Frequently asked questions</h2>
+  <div class="faq"><details><summary>Can Windows 11 make the taskbar fully transparent on its own?</summary><div class="a"><p>No. The Transparency effects setting only makes it slightly translucent. A fully clear, glass or dock taskbar needs an app such as ScreenMood.</p></div></details><details><summary>I already use TranslucentTB. Is it compatible?</summary><div class="a"><p>Two apps changing the taskbar at the same time conflict. ScreenMood detects TranslucentTB and similar tools, warns you and offers to take over in one click.</p></div></details><details><summary>Does a transparent taskbar use a lot of resources?</summary><div class="a"><p>No. The effect is drawn by Windows itself; ScreenMood only tells it which look to use.</p></div></details><details><summary>Can I get a Mac-style dock on Windows 11?</summary><div class="a"><p>Yes. ScreenMood&#x27;s Dock style wraps only your apps in a rounded floating bar, free.</p></div></details></div>
+</article>
+<nav class="related" aria-label="Related guides"><h2>Read next</h2>
+  <a href="/en/guides/make-windows-11-look-like-mac/">Make Windows 11 look like a Mac <span>→</span></a>
+  <a href="/en/guides/customize-windows-11/">Customize Windows 11 <span>→</span></a>
+</nav>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="/en/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#60a5fa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="2" y="4" width="28" height="22" rx="7" fill="url(#lg2)"/><rect x="4.2" y="6.2" width="23.6" height="17.6" rx="5" fill="#0b0d16"/><rect x="11" y="8.4" width="10" height="3.4" rx="1.7" fill="#fff"/><path d="M9 20.5c2.2-2.6 4.4-3.9 7-3.9s4.8 1.3 7 3.9" fill="none" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round"/><rect x="12" y="27.5" width="8" height="2" rx="1" fill="url(#lg2)"/></svg><span>ScreenMood</span></a>
+        <p class="about">The app that changes the whole mood of Windows in one click. Made in France by FRM Labs.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="/en/#features">Features</a></li><li><a href="/en/#themes">Themes</a></li><li><a href="/en/#pricing">Pricing</a></li><li><a href="/en/download/">Download</a></li></ul></div>
+      <div><h4>Guides</h4><ul><li><a href="/en/guides/customize-windows-11/">Customize Windows 11</a></li><li><a href="/en/guides/wallpaper-engine-free-alternative/">Free Wallpaper Engine alternative</a></li><li><a href="/en/guides/live-wallpaper-windows/">Live wallpaper on Windows</a></li><li><a href="/en/guides/dynamic-island-windows/">Dynamic Island for Windows</a></li><li><a href="/en/guides/aesthetic-desktop-windows/">Aesthetic desktop setup</a></li><li><a href="/en/guides/make-windows-11-look-like-mac/">Make Windows 11 look like a Mac</a></li><li><a href="/en/guides/">All guides</a></li></ul></div>
+      <div><h4>Help</h4><ul>
+        <li><a href="/en/#faq">FAQ</a></li><li><a href="mailto:contact@screenmood.app">Contact</a></li><li><a href="/confidentialite/">Privacy (FR)</a></li><li><a href="/cgv/">Terms of sale (FR)</a></li><li><a href="/mentions-legales/">Legal notice (FR)</a></li>
+        <li><a class="lang-sw" href="/guides/barre-des-taches-transparente-windows-11/" hreflang="fr" lang="fr">Français</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span data-year>2026</span> FRM Labs. Windows is a trademark of Microsoft Corporation; ScreenMood is not affiliated with Microsoft.</span><span>Version 1.3.6</span></div>
+  </div>
+</footer>
+<script src="/assets/app.js?v=8e0a5704" defer></script>
+</body>
+</html>

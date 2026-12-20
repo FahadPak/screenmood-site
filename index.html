@@ -7,8 +7,9 @@
 <meta name="description" content="Thèmes complets, fond d&#x27;écran animé, île interactive en haut de l&#x27;écran, barre des tâches en verre et widgets. ScreenMood transforme Windows 11 et 10 en un clic. Gratuit, Pro à 7,99 € une fois.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://screenmood.app/">
+<link rel="alternate" hreflang="en" href="https://screenmood.app/en/">
 <link rel="alternate" hreflang="fr" href="https://screenmood.app/">
-<link rel="alternate" hreflang="x-default" href="https://screenmood.app/">
+<link rel="alternate" hreflang="x-default" href="https://screenmood.app/en/">
 <meta name="theme-color" content="#07080d">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -26,8 +27,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ScreenMood : un bureau Windows transformé par un thème">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/style.css?v=a0ae1fc1">
+<meta name="twitter:title" content="ScreenMood : ton PC, ton ambiance">
+<meta name="twitter:description" content="Thèmes complets, fond d&#x27;écran animé, île interactive en haut de l&#x27;écran, barre des tâches en verre et widgets. ScreenMood transforme Windows 11 et 10 en un clic. Gratuit, Pro à 7,99 € une fois.">
+<meta name="twitter:image" content="https://screenmood.app/assets/og.png">
+<meta name="author" content="FRM Labs">
+<link rel="stylesheet" href="/assets/style.css?v=8e0a5704">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"FRM Labs","url":"https://screenmood.app","logo":"https://screenmood.app/assets/icon-512.png","brand":{"@type":"Brand","name":"ScreenMood"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ScreenMood","alternateName":["Screen Mood","ScreenMood for Windows"],"url":"https://screenmood.app/","inLanguage":"fr"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScreenMood","applicationCategory":"UtilitiesApplication","applicationSubCategory":"Personnalisation du bureau","operatingSystem":"Windows 10, Windows 11","url":"https://screenmood.app/","downloadUrl":"https://github.com/FahadPak/screenmood-releases/releases/latest/download/FRMLabs.ScreenMood-win-Setup.exe","image":"https://screenmood.app/assets/og.png","inLanguage":"fr","description":"Logiciel de personnalisation de Windows : thèmes complets, fond d'écran animé, île interactive avec musique et paroles, presse-papiers, barre des tâches transparente ou en dock, widgets.","publisher":{"@type":"Organization","name":"FRM Labs"},"offers":[{"@type":"Offer","name":"ScreenMood Free","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"ScreenMood Pro (licence à vie)","price":"7.99","priceCurrency":"EUR"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ScreenMood est-il vraiment gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La version gratuite n'a pas de limite de temps : île interactive avec la musique, presse-papiers, étagère de fichiers, rappels, barre des tâches, 3 widgets, 5 fonds animés et 2 thèmes complets. La version Pro ajoute tout le reste pour un paiement unique de 7,99 €."}},{"@type":"Question","name":"Est-ce que ScreenMood fonctionne sur Windows 10 ?","acceptedAnswer":{"@type":"Answer","text":"Oui, ScreenMood fonctionne sur Windows 10 et Windows 11, 64 bits. Sous Windows 10, les barres des tâches flottante et dock deviennent une barre en verre dépoli, car la barre de Windows 10 ne peut pas changer de forme."}},{"@type":"Question","name":"Est-ce que ça ralentit mon PC ?","acceptedAnswer":{"@type":"Answer","text":"ScreenMood est une application Windows native, sans navigateur intégré. Les fonds animés se mettent en pause quand un jeu ou une vidéo passe en plein écran, et sur batterie si tu le souhaites."}},{"@type":"Question","name":"Comment revenir à mon Windows d'origine ?","acceptedAnswer":{"@type":"Answer","text":"Quitter ScreenMood rend la barre des tâches de Windows telle qu'elle était, et le bouton Restaurer Windows remet tes réglages d'origine : fond d'écran, mode sombre, transparence et alignement."}},{"@type":"Question","name":"Faut-il créer un compte ?","acceptedAnswer":{"@type":"Answer","text":"Non. Aucun compte, aucune publicité, aucun traçage. Tes réglages, ton presse-papiers et tes fichiers restent sur ton PC."}},{"@type":"Question","name":"La version Pro est-elle un abonnement ?","acceptedAnswer":{"@type":"Answer","text":"Non. Tu paies 7,99 € une seule fois et la licence Pro est à toi pour toujours, mises à jour comprises."}},{"@type":"Question","name":"Quelles applis de musique sont compatibles ?","acceptedAnswer":{"@type":"Answer","text":"Toutes celles qui s'affichent dans le contrôle multimédia de Windows : Spotify, Deezer, Apple Music, YouTube et YouTube Music dans le navigateur, et bien d'autres."}},{"@type":"Question","name":"ScreenMood fonctionne-t-il sur les PC ARM ?","acceptedAnswer":{"@type":"Answer","text":"Oui, l'installateur contient la version pour les PC ARM (Snapdragon) en plus de la version pour les processeurs Intel et AMD."}}]}</script>
 </head>
@@ -46,6 +52,7 @@
       <a href="/#tarifs">Tarifs</a>
       <a href="/guides/">Guides</a>
       <a href="/#faq">FAQ</a>
+      <a class="lang-sw" href="/en/" hreflang="en" lang="en">English</a>
     </nav>
     <a class="btn btn-primary cta-nav" href="/telecharger/">Télécharger</a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
@@ -615,26 +622,16 @@
         <a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".55" stop-color="#60a5fa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="2" y="4" width="28" height="22" rx="7" fill="url(#lg2)"/><rect x="4.2" y="6.2" width="23.6" height="17.6" rx="5" fill="#0b0d16"/><rect x="11" y="8.4" width="10" height="3.4" rx="1.7" fill="#fff"/><path d="M9 20.5c2.2-2.6 4.4-3.9 7-3.9s4.8 1.3 7 3.9" fill="none" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round"/><rect x="12" y="27.5" width="8" height="2" rx="1" fill="url(#lg2)"/></svg><span>ScreenMood</span></a>
         <p class="about">Le logiciel qui change l'ambiance de Windows en un clic. Conçu en France par FRM Labs.</p>
       </div>
-      <div><h4>Produit</h4><ul>
-        <li><a href="/#fonctionnalites">Fonctionnalités</a></li><li><a href="/#themes">Thèmes</a></li>
-        <li><a href="/#tarifs">Tarifs</a></li><li><a href="/telecharger/">Télécharger</a></li></ul></div>
-      <div><h4>Guides</h4><ul>
-        <li><a href="/guides/personnaliser-windows-11/">Personnaliser Windows 11</a></li>
-        <li><a href="/guides/barre-des-taches-transparente-windows-11/">Barre des tâches transparente</a></li>
-        <li><a href="/guides/fond-ecran-anime-windows/">Fond d'écran animé</a></li>
-        <li><a href="/guides/ile-dynamique-windows/">Île dynamique sur Windows</a></li>
-        <li><a href="/guides/windows-11-comme-mac/">Windows 11 comme un Mac</a></li>
-        <li><a href="/guides/enregistrer-ecran-windows-11/">Enregistrer son écran</a></li>
-        <li><a href="/guides/">Tous les guides</a></li></ul></div>
+      <div><h4>Produit</h4><ul><li><a href="/#fonctionnalites">Fonctionnalités</a></li><li><a href="/#themes">Thèmes</a></li><li><a href="/#tarifs">Tarifs</a></li><li><a href="/telecharger/">Télécharger</a></li></ul></div>
+      <div><h4>Guides</h4><ul><li><a href="/guides/personnaliser-windows-11/">Personnaliser Windows 11</a></li><li><a href="/guides/alternative-wallpaper-engine-gratuite/">Alternative gratuite à Wallpaper Engine</a></li><li><a href="/guides/fond-ecran-anime-windows/">Fond d&#x27;écran animé</a></li><li><a href="/guides/ile-dynamique-windows/">Île dynamique sur Windows</a></li><li><a href="/guides/bureau-aesthetic-windows/">Bureau aesthetic</a></li><li><a href="/guides/windows-11-comme-mac/">Windows 11 comme un Mac</a></li><li><a href="/guides/">Tous les guides</a></li></ul></div>
       <div><h4>Aide</h4><ul>
-        <li><a href="/#faq">Questions fréquentes</a></li><li><a href="mailto:contact@screenmood.app">Contact</a></li>
-        <li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/cgv/">Conditions de vente</a></li>
-        <li><a href="/mentions-legales/">Mentions légales</a></li></ul></div>
+        <li><a href="/#faq">Questions fréquentes</a></li><li><a href="mailto:contact@screenmood.app">Contact</a></li><li><a href="/confidentialite/">Confidentialité</a></li><li><a href="/cgv/">Conditions de vente</a></li><li><a href="/mentions-legales/">Mentions légales</a></li>
+        <li><a class="lang-sw" href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
     </div>
-    <div class="legal"><span>© <span data-year>2026</span> FRM Labs. Windows est une marque de Microsoft Corporation ; ScreenMood n'est pas affilié à Microsoft.</span><span>Version 1.3.5</span></div>
+    <div class="legal"><span>© <span data-year>2026</span> FRM Labs. Windows est une marque de Microsoft Corporation ; ScreenMood n'est pas affilié à Microsoft.</span><span>Version 1.3.6</span></div>
   </div>
 </footer>
 <script>window.SM_THEMES=[{"id":"liquid-glass","name":"Liquid Glass","desc":"Clear glass, soft light, calm blue and violet.","pro":false,"c":["#0B1020","#3B82F6","#A855F7","#22D3EE"],"accent":"#7DD3FC","island":"rgba(20,24,38,0.55)","fg":"#FFFFFF","border":"rgba(255,255,255,0.25)","bar":"rgba(255,255,255,0.22)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","calendar"]},{"id":"midnight-black","name":"Midnight Black","desc":"Deep black, quiet indigo glow. Perfect for OLED screens.","pro":false,"c":["#000000","#312E81","#1E1B4B","#4C1D95"],"accent":"#A5B4FC","island":"rgba(0,0,0,0.97)","fg":"#FFFFFF","border":"rgba(255,255,255,0.10)","bar":"rgba(0,0,0,0.80)","light":false,"shape":"floating","dock":false,"align":"center","widgets":["clock","system"]},{"id":"minimal-white","name":"Minimal White","desc":"Light, airy and clean. Nothing more than needed.","pro":true,"c":["#F5F5F7","#E8E8ED","#D9DAE3","#E8E8ED"],"accent":"#111111","island":"rgba(255,255,255,0.96)","fg":"#111111","border":"rgba(0,0,0,0.08)","bar":"rgba(245,245,247,0.60)","light":true,"shape":"floating","dock":false,"align":"center","widgets":["clock","note"]},{"id":"mac-experience","name":"Mac Experience","desc":"Notch at the top, warm sunset colours, centred dock-like taskbar.","pro":true,"c":["#1A0B2E","#F472B6","#FB923C","#6366F1"],"accent":"#F472B6","island":"rgba(0,0,0,1.00)","fg":"#FFFFFF","border":"rgba(0,0,0,0.00)","bar":"rgba(255,255,255,0.33)","light":false,"shape":"notch","dock":false,"align":"center","widgets":["clock","calendar","battery"]},{"id":"tokyo-night","name":"Tokyo Night","desc":"The famous developer palette: night blue and soft neon.","pro":true,"c":["#1A1B26","#7AA2F7","#BB9AF7","#2AC3DE"],"accent":"#7AA2F7","island":"rgba(26,27,38,0.94)","fg":"#C0CAF5","border":"rgba(122,162,247,0.20)","bar":"rgba(26,27,38,0.90)","light":false,"shape":"floating","dock":true,"align":"left","widgets":["clock","system","pomodoro"]},{"id":"cyberpunk","name":"Cyberpunk","desc":"Hot pink, electric cyan, all night long.","pro":true,"c":["#0D0221","#FF2A6D","#05D9E8","#7B2CBF"],"accent":"#05D9E8","island":"rgba(13,2,33,0.95)","fg":"#F8F8F2","border":"rgba(255,42,109,1.00)","bar":"rgba(13,2,33,0.76)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","system"]},{"id":"luxury","name":"Luxury","desc":"Black and gold, slow and elegant.","pro":true,"c":["#0C0A07","#C9A45C","#8C6A2E","#3A2A12"],"accent":"#C9A45C","island":"rgba(12,10,7,0.97)","fg":"#F5E7C8","border":"rgba(201,164,92,0.40)","bar":"rgba(20,16,11,0.92)","light":false,"shape":"floating","dock":true,"align":"center","widgets":["clock","calendar"]},{"id":"gaming","name":"Gaming","desc":"RGB energy. Pauses itself the moment a game goes full screen.","pro":true,"c":["#07070A","#EF4444","#8B5CF6","#06B6D4"],"accent":"#EF4444","island":"rgba(7,7,10,0.95)","fg":"#FFFFFF","border":"rgba(239,68,68,0.40)","bar":"rgba(7,7,10,0.80)","light":false,"shape":"floating","dock":false,"align":"left","widgets":["system","clock"]},{"id":"deep-focus","name":"Deep Focus","desc":"Calm forest greens, a focus timer and nothing to distract you.","pro":true,"c":["#0E1A17","#123029","#0B1512","#123029"],"accent":"#34D399","island":"rgba(14,26,23,0.95)","fg":"#D1FAE5","border":"rgba(52,211,153,0.20)","bar":"rgba(14,26,23,0.90)","light":false,"shape":"floating","dock":false,"align":"center","widgets":["pomodoro","note"]}]</script>
-<script src="/assets/app.js?v=a0ae1fc1" defer></script>
+<script src="/assets/app.js?v=8e0a5704" defer></script>
 </body>
 </html>

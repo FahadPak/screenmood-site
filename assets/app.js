@@ -5,6 +5,9 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
+  const EN = document.documentElement.lang === "en";
+  const tr = (fr, en) => (EN ? en : fr);
+  const LOC = EN ? "en-GB" : "fr-FR";
 
   /* ---------- Navigation ---------- */
   const nav = $(".nav");
@@ -134,8 +137,8 @@
     else {
       const ly = $(".rs-ly", rs), isl = $(".rs-isl", rs), itag = $(".rs-itag", rs);
       const tm = $(".rs-tm", rs), rc = $(".rs-rc", rs), ring = $(".rs-ring .p", rs);
-      const words = ["On garde la lumière encore un peu", "Le soir tombe sur la ville", "Et tout devient plus doux"];
-      const tags = { music: "L'île : ta musique et ses paroles", clip: "L'île : ce que tu copies reste là", timer: "L'île : un minuteur pour te concentrer", rec: "L'île : enregistre ton écran" };
+      const words = EN ? ["Hold the light a little longer", "Evening falls over the city", "And everything gets softer"] : ["On garde la lumière encore un peu", "Le soir tombe sur la ville", "Et tout devient plus doux"];
+      const tags = EN ? { music: "The island: your music and its lyrics", clip: "The island: what you copy stays here", timer: "The island: a focus timer", rec: "The island: record your screen" } : { music: "L'île : ta musique et ses paroles", clip: "L'île : ce que tu copies reste là", timer: "L'île : un minuteur pour te concentrer", rec: "L'île : enregistre ton écran" };
       let w = 0, timers = [], lyT, tick;
       const at = (ms, f) => timers.push(setTimeout(f, ms));
       const mode = m => {
@@ -317,17 +320,17 @@
         island.classList.remove("alert"); void island.offsetWidth; island.classList.add("alert");
       };
       const panel = name => { delete island.dataset.mode; mb.textContent = music[0]; ms.textContent = music[1]; island.dataset.panel = name; open(true); };
-      const timerText = () => "Concentration " + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
+      const timerText = () => tr("Concentration ", "Focus ") + Math.floor(secs / 60) + ":" + String(secs % 60).padStart(2, "0");
       const SEQ = [
         [() => panel("music"), 5200],
         [() => compact(null, music[0], music[1]), 2000],
-        [() => compact("charge", "En charge · 87 %", "Il reste 25 min"), 2600],
-        [() => { panel("qs"); setTimeout(() => { toggles[2]?.classList.add("on"); const t = toggles[2] && $("small", toggles[2]); if (t) t.textContent = "Activé"; vol?.style.setProperty("--v", "82%"); }, 900);
-                 setTimeout(() => { toggles[3]?.classList.add("on"); const t = toggles[3] && $("small", toggles[3]); if (t) t.textContent = "Activé"; lum?.style.setProperty("--v", "40%"); }, 1900); }, 4200],
-        [() => { compact("timer", timerText(), "Minuteur");
+        [() => compact("charge", tr("En charge · 87 %", "Charging · 87%"), tr("Il reste 25 min", "25 min left")), 2600],
+        [() => { panel("qs"); setTimeout(() => { toggles[2]?.classList.add("on"); const t = toggles[2] && $("small", toggles[2]); if (t) t.textContent = tr("Activé", "On"); vol?.style.setProperty("--v", "82%"); }, 900);
+                 setTimeout(() => { toggles[3]?.classList.add("on"); const t = toggles[3] && $("small", toggles[3]); if (t) t.textContent = tr("Activé", "On"); lum?.style.setProperty("--v", "40%"); }, 1900); }, 4200],
+        [() => { compact("timer", timerText(), tr("Minuteur", "Timer"));
                  clearInterval(tt); tt = setInterval(() => { secs = secs > 0 ? secs - 1 : 1499; if (island.dataset.mode === "timer") mb.textContent = timerText(); island.style.setProperty("--tp", (secs / 1500 * 100) + "%"); }, 1000); }, 2800],
-        [() => { toggles[2]?.classList.remove("on"); toggles[3]?.classList.remove("on"); if (toggles[2]) $("small", toggles[2]).textContent = "Coupé"; if (toggles[3]) $("small", toggles[3]).textContent = "Désactivé"; vol?.style.setProperty("--v", "55%"); lum?.style.setProperty("--v", "70%"); panel("clip"); }, 3800],
-        [() => compact("rec", "Enregistrement 00:12", "Écran entier"), 2600],
+        [() => { toggles[2]?.classList.remove("on"); toggles[3]?.classList.remove("on"); if (toggles[2]) $("small", toggles[2]).textContent = tr("Coupé", "Muted"); if (toggles[3]) $("small", toggles[3]).textContent = tr("Désactivé", "Off"); vol?.style.setProperty("--v", "55%"); lum?.style.setProperty("--v", "70%"); panel("clip"); }, 3800],
+        [() => compact("rec", tr("Enregistrement 00:12", "Recording 00:12"), tr("Écran entier", "Full screen")), 2600],
       ];
       const run = () => {
         clearTimeout(seqT);
@@ -342,16 +345,16 @@
 
     // Paroles fictives qui défilent dans l'île ouverte.
     const lyric = $(".lyric", desk);
-    const lines = ["Les néons s'allument sur la ville", "On roule sans savoir où l'on va", "La nuit nous appartient encore", "Et l'écran change de couleur"];
+    const lines = EN ? ["Neon lights wake up the city", "We drive without knowing where", "The night still belongs to us", "And the screen changes colour"] : ["Les néons s'allument sur la ville", "On roule sans savoir où l'on va", "La nuit nous appartient encore", "Et l'écran change de couleur"];
     let li = 0;
     const lyric2 = $(".lyric2", desk);
     if (lyric) setInterval(() => { li++; lyric.innerHTML = `<span>${lines[li % lines.length]}</span>`; if (lyric2) lyric2.textContent = lines[(li + 1) % lines.length]; }, 2600);
 
     // Horloge, date et calendrier réels.
     const clock = $(".time", desk), date = $(".date", desk), tray = $(".tray", desk);
-    const fmtT = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit" });
-    const fmtD = new Intl.DateTimeFormat("fr-FR", { weekday: "long", day: "numeric", month: "long" });
-    const fmtS = new Intl.DateTimeFormat("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    const fmtT = new Intl.DateTimeFormat(LOC, { hour: "2-digit", minute: "2-digit" });
+    const fmtD = new Intl.DateTimeFormat(LOC, { weekday: "long", day: "numeric", month: "long" });
+    const fmtS = new Intl.DateTimeFormat(LOC, { day: "2-digit", month: "2-digit", year: "numeric" });
     const tick = () => {
       const d = new Date();
       clock.textContent = fmtT.format(d);
@@ -363,8 +366,8 @@
     if (cal) {
       const d = new Date(), y = d.getFullYear(), m = d.getMonth();
       const first = (new Date(y, m, 1).getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
-      let html = `<div class="m">${new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric" }).format(d)}</div><div class="g">`;
-      html += ["L", "M", "M", "J", "V", "S", "D"].map(x => `<span class="h">${x}</span>`).join("");
+      let html = `<div class="m">${new Intl.DateTimeFormat(LOC, { month: "long", year: "numeric" }).format(d)}</div><div class="g">`;
+      html += (EN ? ["M", "T", "W", "T", "F", "S", "S"] : ["L", "M", "M", "J", "V", "S", "D"]).map(x => `<span class="h">${x}</span>`).join("");
       html += "<span></span>".repeat(first);
       for (let i = 1; i <= days; i++) html += `<span${i === d.getDate() ? ' class="today"' : ""}>${i}</span>`;
       cal.innerHTML = html + "</div>";
@@ -383,7 +386,7 @@
       if (line) line.setAttribute("points", pts.join(" "));
       if (area) area.setAttribute("d", `M0,22 L${pts.join(" L")} L100,22 Z`);
       if (gpu) gpu.textContent = Math.round(38 + Math.random() * 9) + "°C";
-      if (net) net.textContent = (4 + Math.random() * 20).toFixed(1).replace(".", ",") + " Mo/s";
+      if (net) net.textContent = (4 + Math.random() * 20).toFixed(1).replace(".", EN ? "." : ",") + tr(" Mo/s", " MB/s");
     };
     wobble(); setInterval(wobble, 1400);
 
@@ -461,8 +464,8 @@
         raf = requestAnimationFrame(tick);
       };
       const setOn = on => {
-        lp.setAttribute("aria-pressed", String(on)); $("span", lp).textContent = on ? "Pause" : "Écouter";
-        lp.setAttribute("aria-label", on ? "Mettre en pause" : "Écouter le morceau");
+        lp.setAttribute("aria-pressed", String(on)); $("span", lp).textContent = on ? "Pause" : tr("Écouter", "Listen");
+        lp.setAttribute("aria-label", on ? tr("Mettre en pause", "Pause") : tr("Écouter le morceau", "Play the song"));
         stk.classList.toggle("playing", on);
         if (on) { clearInterval(demo); demo = null; last = -2; cancelAnimationFrame(raf); tick(); }
         else { cancelAnimationFrame(raf); cv?.style.setProperty("--beat", 1); cv?.style.setProperty("--glow", 0); startDemo(); }
@@ -482,7 +485,7 @@
       song.addEventListener("play", () => setOn(true));
       song.addEventListener("pause", () => setOn(false));
       // On coupe le son quand on quitte la section.
-      new IntersectionObserver(([e]) => { if (!e.isIntersecting && !song.paused) song.pause(); }).observe($("#fonctionnalites") || stk);
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting && !song.paused) song.pause(); }).observe($("#fonctionnalites") || $("#features") || stk);
     }
     // Minuteur.
     const fg = $(".timer .fg"), tb = $(".timer .ring b");
@@ -499,7 +502,7 @@
   /* ---------- Démo barre des tâches dans la grille ---------- */
   const vbar = $(".v-bar");
   if (vbar) {
-    const modes = [["dock", "Dock"], ["full", "Verre"], ["clear", "Transparente"]];
+    const modes = [["dock", "Dock"], ["full", tr("Verre", "Glass")], ["clear", tr("Transparente", "Clear")]];
     let m = 0;
     const icons = $$(".tb i", vbar), labels = $$(".mode span", vbar);
     setInterval(() => {
